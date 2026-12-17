@@ -1,0 +1,4 @@
+policy,slurm_job,gpu,training_steps,batch_size,final_eval_loss,checkpoint_on_unity,physical_task_success_verified
+Diffusion Policy,2468062,A100,30000,2,0.0171,so101_diffusion/outputs/full/checkpoints/030000/pretrained_model,no
+X-VLA,2468063,H100,10000,1,0.0523,so101_xvla/outputs/full/checkpoints/010000/pretrained_model,no
+FLUX 3 Action,2524025,H100,10000,2,0.1147,so101_flux3/outputs/full/checkpoints/010000/pretrained_model,no

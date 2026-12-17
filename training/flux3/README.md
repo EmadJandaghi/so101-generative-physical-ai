@@ -1,6 +1,6 @@
-# FLUX 3 Action dataset conversion: recovered Unity code
+# FLUX 3 Action: verified LoRA fine-tuning and dataset conversion
 
-These three files were supplied from the project's Unity workspace. They are actual code artifacts, not synthetic examples.
+Original source and the full training log were supplied from Unity. Historical dataset conversion and preliminary experiment code are retained.
 
 | File | Role |
 | --- | --- |
@@ -8,6 +8,10 @@ These three files were supplied from the project's Unity workspace. They are act
 | `convert_all_30hz.py` | Iterates through the **entire source dataset** and writes 30 Hz episodes (`dataset_30hz_full`). |
 | `convert_all.sh` | Slurm CPU submission script that runs `convert_all_30hz.py` using the existing FLUX 3 Python environment. |
 | `convert_test_unity.sh` | Previously recovered short-run conversion job referencing `convert_30hz.py`. |
+| [`flux3_full.sh`](flux3_full.sh) | **Successful full training** Slurm job `2524025`, H100. |
+| [`so101_full.json`](so101_full.json) | Full run configuration: 10K steps, LoRA rank 32, BF16, gradient accumulation 4, dataset local 30 Hz derivative. |
+| [`flux3_offline_test.py`](flux3_offline_test.py) | Offline one-sample checkpoint inference probe, source included; this archive does not contain its execution log. |
+| [`evidence/flux3_2524025.out`](evidence/flux3_2524025.out) | Original full-run log, including final evaluation loss `0.1147` and `End of training`. |
 
 ## What the converter does
 
@@ -19,10 +23,10 @@ These three files were supplied from the project's Unity workspace. They are act
 
 ## Known limits and checks before publication
 
-1. The scripts were reviewed for syntax only; the conversion **completion** is not proven by these files. Review the original job logs and output dataset before saying all 111 episodes converted.
+1. **Full model training completion is verified** by the 10K-step log. This archive does not contain the conversion job log; the full 111-episode conversion was recorded in a separate Unity inventory, but do not treat this particular log as independent proof of conversion completeness.
 2. The full converter's final `print("Original frames:", length)` reports **only the final episode's length**, not the original dataset total. The destination frame count uses `dst.num_frames`.
 3. The scripts hard-code institution-specific workspace directories and assume existing LeRobot software and data access. Paths and package versions must be parameterized or documented for portability.
 4. Nearest-index frame selection changes the data frequency without action interpolation; confirm that this is compatible with the actual FLUX 3 training pipeline and any action horizon/temporal semantics.
-5. The converter source is not evidence of completed FLUX 3 **model training** or real-robot inference.
+5. The **model training** was completed, as confirmed by the archived Slurm log; neither the training log nor offline probe source proves successful physical robot execution.
 
 See `docs/unity_script_inventory.md` for experiment provenance.

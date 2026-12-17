@@ -22,11 +22,15 @@ Source: uploaded `so101_unity_scripts.tar.gz` from Unity home. These are **origi
 - Slurm `logs/` directories used by Diffusion and X-VLA must be present under the job's working directory before submission, or the paths should be adapted for that environment. Do not assume they already exist.
 - The original SmolVLA run shell file is unavailable after the Vast.ai instance was destroyed. A November 9 historical training command is now owner-confirmed and reconstructed at `training/smolvla/train_smolvla_vast.sh`; the separate guide-derived Unity example remains labeled unverified.
 
-## Missing run evidence
+## December 2026 recovery of successful full runs
 
-1. Job IDs and job logs, especially for the two 100-step tests, to confirm whether they started and succeeded.
+A second Unity archive recovered original, successful full-training scripts and logs for Diffusion Policy, X-VLA, and FLUX 3 Action, plus FLUX 3's JSON configuration and offline probe. See [verified full training records](verified_unity_training_runs.md). The original 100-step test scripts remain in place and are not overwritten.
+
+## Still missing or outside this archive
+
+1. Any missing logs for the earlier 100-step tests. Full-run logs are now included separately and verify completed full training.
 2. Dataset revision SHA, upstream LeRobot commit SHA, and environment freeze for each job.
-3. Independent SmolVLA run metadata and run evidence for FLUX 3 conversion completion.
+3. Independent SmolVLA run metadata; the FLUX 3 full converter log and the separate offline test job log are not in this archive.
 4. Training loss histories and physical benchmark trial records.
 
 **Licensing and privacy:** These scripts are experimental configuration artifacts and reference a shared HPC allocation and user-specific absolute paths; review those before publishing. Do not include tokens, credentials, downloaded private weights, or cluster authentication material.

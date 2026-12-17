@@ -4,7 +4,7 @@
 
 An ongoing independent experimental project investigating generative robot policies, Vision-Language-Action (VLA) models, and emerging world-action models on a physical SO-101 robot arm. The project builds on existing open-source robotics software while documenting original data collection, model training, deployment integration, and real-world testing.
 
-> **Status:** ACT, SmolVLA, and π₀.₅ have been trained and physically tested. New policy families are being investigated. This is not a claim to have invented the existing architectures.
+> **Status (December 2026):** Six policies have completed training or fine-tuning, with verified Unity logs for ACT/π₀.₅ (earlier project records), Diffusion Policy, X-VLA, and FLUX 3 Action (logs included for the latter three), plus the previously documented SmolVLA run on Vast.ai. ACT, SmolVLA, and π₀.₅ have been physically tested; deployment and real-robot success for the newer three is not established by the training logs. The upstream architectures are credited to their authors.
 
 ## Project overview
 
@@ -32,14 +32,14 @@ An ongoing independent experimental project investigating generative robot polic
 | ACT | Conditional VAE and action chunking | Trained; physically tested |
 | SmolVLA | Flow matching | Trained; physically tested |
 | π₀.₅ | Flow matching | Fine-tuned; physically tested |
-| Diffusion Policy | Diffusion | Implementation investigation underway |
-| X-VLA | VLA / generalist policy | Investigation underway |
-| FLUX 3 Action | World-action modeling | 30 Hz conversion scripts recovered; completion and training not yet verified |
+| Diffusion Policy | Diffusion | **30K training complete** on A100; held-out loss logged; physical evaluation not established |
+| X-VLA | VLA / generalist policy | **10K fine-tuning complete** on H100; held-out loss logged; physical evaluation not established by these logs |
+| FLUX 3 Action | World-action modeling | **10K LoRA fine-tuning complete** on H100 using 30 Hz converted dataset; physical evaluation not established |
 | VQ-BeT | Discrete action tokenization | Planned / studying |
 | π₀-FAST | Tokenized actions | Planned / studying |
 | NVIDIA GR00T | Robot foundation model / VLA | Planned |
 
-The different policy categories overlap and are not a formal taxonomy. Future work is not described as successfully trained or deployed until independently verified.
+The different policy categories overlap and are not a formal taxonomy. Model training, offline inference, real-robot movement, and successful pick-and-place are separate milestones. See [verified Unity full-run records](docs/verified_unity_training_runs.md).
 
 ## Actual platform workflow
 
@@ -78,9 +78,9 @@ All three initially trained policy families were run on the physical SO-101 unde
 
 The robot ran through a Raspberry Pi, ROS 2, and local or remote inference workflows. A custom ZMQ compatibility adapter allowed a LeRobot 0.7.0 π₀.₅ checkpoint to communicate with the existing physical SO-101 workflow where an older inference-server stack was incompatible. The recovered, adapted server source is included at [`deployment/pi05_zmq_adapter/`](deployment/pi05_zmq_adapter/); its origin and upstream license notices are documented. The export has not been retested on an active GPU.
 
-### FLUX 3 Action dataset preparation
+### Verified Unity full training for three additional policies
 
-Recovered Unity source code for both [one-episode and full-dataset 50-to-30 Hz conversion](training/flux3/README.md) is now included. The scripts also rename the overhead observation key to `observation.images.scene`. Conversion success and FLUX 3 model training remain unverified.
+The actual full-run source, configurations, and job logs are preserved for [Diffusion Policy](training/diffusion/README.md), [X-VLA](training/xvla/README.md), and [FLUX 3 Action](training/flux3/README.md). Diffusion completed 30K steps; X-VLA and FLUX 3 completed 10K steps each. The last recorded held-out evaluation losses were **0.0171**, **0.0523**, and **0.1147**, respectively. These losses measure different objectives and **must not be interpreted as a model ranking**. The FLUX 3 path uses a 30 Hz conversion of the original 50 Hz dataset and LoRA fine-tuning. Unity saved the final checkpoints locally; this repository does not contain model weights or assume public Hugging Face links for these three. See [run provenance and results](docs/verified_unity_training_runs.md).
 
 ## Repository organization
 
@@ -89,14 +89,14 @@ Recovered Unity source code for both [one-episode and full-dataset 50-to-30 Hz c
 | `configs/` | Actual recovered camera/calibration and dataset conversion YAML files |
 | `upstream_reference/` | Original third-party ROS launch snapshots for provenance and compatibility |
 | `data_collection/` | Dataset information and collection workflow |
-| `training/` | Recovered Unity ACT/π₀.₅ scripts and newer-policy test/conversion scripts, plus the user-confirmed SmolVLA Vast.ai command |
+| `training/` | Original Unity full-run scripts and logs for Diffusion, X-VLA, FLUX 3; ACT/π₀.₅ scripts; SmolVLA Vast.ai command; historical smoke tests |
 | `deployment/` | Raspberry Pi deployment and π₀.₅ compatibility adapter |
 | `evaluation/` | Video index, per-trial data template, protocol |
 | `docs/` | Hardware, reproducibility, attribution and source provenance |
 | `media/` | Selected original figures or media |
 | `.github/` | Static checks for Python, shell, and YAML files |
 
-**This repository includes actual recovered Raspberry Pi camera/calibration YAMLs, the 50 Hz dataset conversion YAML, one custom read-only π₀.₅ prediction client, and upstream ROS 2 launch-file snapshots.** Five actual saved Unity job scripts were recovered: ACT 100K, π₀.₅ 10K, Diffusion 100-step test, X-VLA 100-step test, and FLUX 3 dataset conversion. The user-confirmed SmolVLA 20K Vast.ai training command is included under `training/smolvla/`; a separate *proposed* Unity retraining example remains labeled unverified. The recovered π₀.₅ adapter source is present. Saved scripts alone do not prove job completion. See [camera configuration](configs/raspberry_pi/README.md), [dataset conversion](configs/dataset/README.md), [inference diagnostic](deployment/raspberry_pi/README.md), [Unity script inventory](docs/unity_script_inventory.md), and [upstream code snapshots](upstream_reference/README.md), and [GitHub publishing steps](docs/github_publishing.md).
+**This repository includes actual recovered Raspberry Pi camera/calibration YAMLs, the 50 Hz dataset conversion YAML, one custom read-only π₀.₅ prediction client, and upstream ROS 2 launch-file snapshots.** Five earlier Unity job scripts were recovered; three additional successful full-training scripts, their job logs, and FLUX 3 training configuration were subsequently recovered from Unity in December 2026. The user-confirmed SmolVLA 20K Vast.ai training command is included under `training/smolvla/`; a separate *proposed* Unity retraining example remains labeled unverified. The recovered π₀.₅ adapter source is present. Saved scripts alone do not prove job completion. See [camera configuration](configs/raspberry_pi/README.md), [dataset conversion](configs/dataset/README.md), [inference diagnostic](deployment/raspberry_pi/README.md), [Unity script inventory](docs/unity_script_inventory.md), and [upstream code snapshots](upstream_reference/README.md), and [GitHub publishing steps](docs/github_publishing.md).
 
 ## Acknowledgments
 

@@ -1,0 +1,788 @@
+INFO 2026-12-01 18:18:10 ot_train.py:565 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
+                 'compile': {'backend': 'inductor',
+                             'enabled': False,
+                             'mode': None,
+                             'regional': True},
+                 'ddp': {'find_unused_parameters': True,
+                         'gradient_as_bucket_view': False,
+                         'static_graph': False},
+                 'fsdp': {'cpu_offload': False,
+                          'ignored_modules': None,
+                          'min_num_params': None,
+                          'mixed_precision_policy': {'cast_forward_inputs': True,
+                                                     'output_dtype': None,
+                                                     'param_dtype': None,
+                                                     'reduce_dtype': None},
+                          'reshard_after_forward': True,
+                          'wrap_modules': None},
+                 'grad_scaler': {'backoff_factor': 0.5,
+                                 'growth_factor': 2.0,
+                                 'growth_interval': 2000,
+                                 'init_scale': 65536.0},
+                 'gradient_accumulation': {'steps': 4,
+                                           'sync_each_batch': False},
+                 'init_process_group': {'backend': 'nccl',
+                                        'init_method': None,
+                                        'timeout': None},
+                 'mixed_precision': 'bf16'},
+ 'batch_size': 2,
+ 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataloader_multiprocessing_context': 'spawn',
+ 'dataset': {'depth_output_unit': 'mm',
+             'episodes': None,
+             'eval_split': 0.1,
+             'exclude_episodes': None,
+             'image_transforms': {'backend': 'dataloader',
+                                  'enable': False,
+                                  'gpu_chunk_size': 32,
+                                  'gpu_compile': True,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'local/so101_flux3_30hz_test',
+             'repo_type': 'dataset',
+             'return_uint8': False,
+             'revision': None,
+             'root': '/work/pi_pstegagno_uri_edu/so101_flux3/dataset_30hz_full',
+             'storage_options': None,
+             'streaming': False,
+             'streaming_byte_budget_gb': 8.0,
+             'streaming_decode_threads': 2,
+             'streaming_decoded_queue_size': 8,
+             'streaming_episode_pool_size': None,
+             'streaming_native_http_connections': None,
+             'streaming_native_http_subranges': 1,
+             'streaming_prefetch_episodes': 8,
+             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
+             'streaming_sidecar_lock_timeout_s': 1800,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec',
+             'video_decoder_cache_size': None},
+ 'ema': {'decay': 0.999, 'type': 'constant', 'update_after_step': 0},
+ 'env': None,
+ 'env_eval_freq': 0,
+ 'eval': {'batch_size': 44,
+          'max_episode_steps': None,
+          'n_episodes': 50,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'eval_steps': 500,
+ 'job': {'detach': False,
+         'image': 'huggingface/lerobot-gpu:latest',
+         'tags': [],
+         'target': None,
+         'timeout': '2d'},
+ 'job_name': 'flux3',
+ 'log_freq': 20,
+ 'max_eval_samples': 0,
+ 'num_workers': 4,
+ 'optimizer': {'betas': [0.9, 0.999],
+               'eps': 1e-08,
+               'fused': None,
+               'grad_clip_norm': 1.0,
+               'lr': 0.0001,
+               'type': 'adamw',
+               'weight_decay': 0.0},
+ 'output_dir': '/work/pi_pstegagno_uri_edu/so101_flux3/outputs/full',
+ 'parallelism': {'cfg_parallel': 1,
+                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
+                 'dp_replicate': 1,
+                 'dp_shard': 1},
+ 'peft': {'full_training_modules': None,
+          'init_type': None,
+          'lora_alpha': 32,
+          'method_type': 'LORA',
+          'r': 32,
+          'target_modules': None},
+ 'persistent_workers': True,
+ 'policy': {'action_channel_weights': [1.0, 1.0, 1.0, 1.0, 1.0, 2.0],
+            'action_feature_names': None,
+            'action_loss_weight': 0.5,
+            'action_modality': 'action',
+            'action_representation': 'delta',
+            'action_scale': 2.0,
+            'attn_mode': 'torch',
+            'augment': False,
+            'camera_keys': ['observation.images.scene',
+                            'observation.images.wrist'],
+            'camera_layout': 'side_by_side',
+            'canvas_hw': [256, 512],
+            'caption_dropout': 0.1,
+            'chunk_size': 42,
+            'compile_model': False,
+            'condition_on_past_actions': True,
+            'conditioning': 'history',
+            'conditioning_noise_max': 0.2,
+            'delta_absolute_dims': [-1],
+            'device': 'cuda',
+            'dit_config': None,
+            'dtype': 'bfloat16',
+            'fps': 30.0,
+            'gradient_checkpointing': True,
+            'gripper_flip_dims': [],
+            'guidance_scale': 3.0,
+            'guidance_scale_action': None,
+            'head_init_seed': 0,
+            'history_snapshots': 2,
+            'inference_seed': 42,
+            'input_features': {'observation.images.scene': {'shape': [3,
+                                                                      256,
+                                                                      256],
+                                                            'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.wrist': {'shape': [3,
+                                                                      256,
+                                                                      256],
+                                                            'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [6],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'loss_reduction': 'modalities',
+            'n_action_steps': 32,
+            'n_obs_steps': 8,
+            'normalization_clip': 6.0,
+            'normalization_mapping': {'ACTION': <NormalizationMode.IDENTITY: 'IDENTITY'>,
+                                      'STATE': <NormalizationMode.IDENTITY: 'IDENTITY'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'normalization_stats': None,
+            'num_inference_steps': 4,
+            'optimizer_betas': [0.9, 0.999],
+            'optimizer_eps': 1e-08,
+            'optimizer_grad_clip_norm': 1.0,
+            'optimizer_lr': 0.0001,
+            'optimizer_lr_heads_multiplier': 5.0,
+            'optimizer_weight_decay': 0.0,
+            'output_features': {'action': {'shape': [6],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'packer': None,
+            'pretrained_path': 'black-forest-labs/flux-3-action-so101',
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': False,
+            'relative_exclude_joints': ['gripper'],
+            'repo_id': None,
+            'sampler': 'euler',
+            'sampler_shift': 6.93,
+            'scheduler_cooldown_steps': 0,
+            'scheduler_decay_steps': 0,
+            'scheduler_freeze_backbone_steps': 0,
+            'scheduler_warmup_steps': 0,
+            'scheduler_warmup_steps_heads': 0,
+            'separate_timesteps': True,
+            'tags': None,
+            'text_encoder_id': 'black-forest-labs/flux-3-action-base:text_encoder@62878e2925e59b7a89ec14463ce89932624c490d',
+            'text_fixed_length': 320,
+            'train_timestep_shift': 42.0,
+            'train_timestep_width': 0.75,
+            'trunk_weights': None,
+            'trust_remote_code': False,
+            'type': 'flux3',
+            'use_amp': False,
+            'use_peft': True,
+            'use_relative_actions': False,
+            'video_logit_mean': 1.08,
+            'video_logit_std': 1.0,
+            'video_loss_weight': 1.0,
+            'video_position_fps': 24.0,
+            'video_vae_id': 'black-forest-labs/flux-3-action-base:video_vae.safetensors@62878e2925e59b7a89ec14463ce89932624c490d'},
+ 'prefetch_factor': 2,
+ 'rename_map': {},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_checkpoint_to_hub': False,
+ 'save_freq': 2000,
+ 'scheduler': {'cooldown_steps': 0,
+               'decay_steps': 0,
+               'freeze_steps': 0,
+               'num_warmup_steps': 0,
+               'type': 'frozen_warmup_constant',
+               'warmup_steps_heads': 0},
+ 'seed': 42,
+ 'steps': 10000,
+ 'tf32': True,
+ 'tolerance_s': 0.0001,
+ 'trackio': {'capture_console': True,
+             'disable_artifact': True,
+             'enable': False,
+             'private': None,
+             'project': 'lerobot',
+             'resume': None,
+             'run_name': None,
+             'space_id': None},
+ 'use_policy_training_preset': True}
+INFO 2026-12-01 18:18:10 ot_train.py:572 Logs will be saved locally.
+INFO 2026-12-01 18:18:10 ot_train.py:589 Creating dataset
+INFO 2026-12-01 18:18:11 /factory.py:262 Train/eval split: 99 train, 12 eval (eval_split=0.1, 1 tasks)
+INFO 2026-12-01 18:18:12 ot_train.py:628 Creating policy
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 542/713 [00:00<00:00, 5411.01it/s]Loading weights: 100%|██████████| 713/713 [00:00<00:00, 5380.04it/s]
+INFO 2026-12-01 18:18:47 ot_train.py:646 Using PEFT! Wrapping model.
+INFO 2026-12-01 18:18:48 etrained.py:652 Wrapped flux3 with PEFT (LoraConfig)
+INFO 2026-12-01 18:18:48 ot_train.py:723 Creating optimizer and scheduler
+INFO 2026-12-01 18:18:48 ot_train.py:784 Output dir: /work/pi_pstegagno_uri_edu/so101_flux3/outputs/full
+INFO 2026-12-01 18:18:48 ot_train.py:791 cfg.steps=10000 (10K)
+INFO 2026-12-01 18:18:48 ot_train.py:792 dataset.num_frames=42518 (43K)
+INFO 2026-12-01 18:18:48 ot_train.py:793 dataset.num_episodes=99
+INFO 2026-12-01 18:18:48 ot_train.py:794 Effective batch size: 2 x 1 dp workers x 4 grad accum = 8 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-12-01 18:18:48 ot_train.py:799 num_learnable_params=136851456 (137M)
+INFO 2026-12-01 18:18:48 ot_train.py:800 num_total_params=7083922688 (7B)
+INFO 2026-12-01 18:18:48 ot_train.py:848 Start offline training on a fixed dataset, with effective batch size: 8
+INFO 2026-12-01 18:19:59 video_vae.py:71 natten backend (2D tokens): hopper-fna
+INFO 2026-12-01 18:19:59 video_vae.py:71 natten backend (3D tokens): hopper-fna
+/work/pi_pstegagno_uri_edu/so101_flux3/env/lib/python3.12/site-packages/accelerate/scheduler.py:57: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  self.scheduler.step(*args, **kwargs)
+INFO 2026-12-01 18:20:16 ot_train.py:894 step:20 smpl:40 ep:0 epch:0.00 loss:0.444 grdn:2.483 lr:1.0e-04 data_s:3.482 prep_s:0.008 updt_s:0.896 step_s:4.389 smp/s:0 mem_gb:29.66 video_mse:0.167 action_mse:0.310 n_valid_windows:2.000
+INFO 2026-12-01 18:20:33 ot_train.py:894 step:40 smpl:80 ep:0 epch:0.00 loss:0.372 grdn:1.400 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.860 smp/s:2 mem_gb:29.83 video_mse:0.175 action_mse:0.213 n_valid_windows:2.000
+INFO 2026-12-01 18:20:50 ot_train.py:894 step:60 smpl:120 ep:0 epch:0.00 loss:0.271 grdn:1.125 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:29.83 video_mse:0.167 action_mse:0.123 n_valid_windows:2.000
+INFO 2026-12-01 18:21:07 ot_train.py:894 step:80 smpl:160 ep:0 epch:0.00 loss:0.187 grdn:0.965 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:29.83 video_mse:0.157 action_mse:0.062 n_valid_windows:2.000
+INFO 2026-12-01 18:21:25 ot_train.py:894 step:100 smpl:200 ep:0 epch:0.00 loss:0.174 grdn:0.740 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.852 step_s:0.858 smp/s:2 mem_gb:29.83 video_mse:0.160 action_mse:0.031 n_valid_windows:2.000
+INFO 2026-12-01 18:21:42 ot_train.py:894 step:120 smpl:240 ep:1 epch:0.01 loss:0.171 grdn:0.350 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.843 step_s:0.850 smp/s:2 mem_gb:29.83 video_mse:0.164 action_mse:0.016 n_valid_windows:2.000
+INFO 2026-12-01 18:21:59 ot_train.py:894 step:140 smpl:280 ep:1 epch:0.01 loss:0.157 grdn:0.416 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.845 step_s:0.852 smp/s:2 mem_gb:29.83 video_mse:0.152 action_mse:0.011 n_valid_windows:2.000
+INFO 2026-12-01 18:22:16 ot_train.py:894 step:160 smpl:320 ep:1 epch:0.01 loss:0.155 grdn:0.209 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.859 smp/s:2 mem_gb:29.83 video_mse:0.150 action_mse:0.010 n_valid_windows:2.000
+INFO 2026-12-01 18:22:33 ot_train.py:894 step:180 smpl:360 ep:1 epch:0.01 loss:0.145 grdn:0.221 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.840 step_s:0.847 smp/s:2 mem_gb:29.83 video_mse:0.143 action_mse:0.004 n_valid_windows:2.000
+INFO 2026-12-01 18:22:50 ot_train.py:894 step:200 smpl:400 ep:1 epch:0.01 loss:0.151 grdn:0.177 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.840 step_s:0.847 smp/s:2 mem_gb:29.83 video_mse:0.150 action_mse:0.003 n_valid_windows:2.000
+INFO 2026-12-01 18:23:07 ot_train.py:894 step:220 smpl:440 ep:1 epch:0.01 loss:0.145 grdn:0.094 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:29.83 video_mse:0.143 action_mse:0.004 n_valid_windows:2.000
+INFO 2026-12-01 18:23:24 ot_train.py:894 step:240 smpl:480 ep:1 epch:0.01 loss:0.153 grdn:0.126 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.838 step_s:0.845 smp/s:2 mem_gb:29.83 video_mse:0.151 action_mse:0.003 n_valid_windows:2.000
+INFO 2026-12-01 18:23:41 ot_train.py:894 step:260 smpl:520 ep:1 epch:0.01 loss:0.150 grdn:0.074 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.844 step_s:0.851 smp/s:2 mem_gb:29.83 video_mse:0.148 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 18:23:58 ot_train.py:894 step:280 smpl:560 ep:1 epch:0.01 loss:0.161 grdn:0.150 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:29.83 video_mse:0.159 action_mse:0.003 n_valid_windows:2.000
+INFO 2026-12-01 18:24:15 ot_train.py:894 step:300 smpl:600 ep:1 epch:0.01 loss:0.142 grdn:0.218 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:29.83 video_mse:0.138 action_mse:0.006 n_valid_windows:2.000
+INFO 2026-12-01 18:24:32 ot_train.py:894 step:320 smpl:640 ep:1 epch:0.02 loss:0.152 grdn:0.133 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:29.83 video_mse:0.151 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 18:24:49 ot_train.py:894 step:340 smpl:680 ep:2 epch:0.02 loss:0.154 grdn:0.125 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.842 step_s:0.849 smp/s:2 mem_gb:29.83 video_mse:0.153 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 18:25:06 ot_train.py:894 step:360 smpl:720 ep:2 epch:0.02 loss:0.127 grdn:0.081 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:29.83 video_mse:0.126 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:25:23 ot_train.py:894 step:380 smpl:760 ep:2 epch:0.02 loss:0.140 grdn:0.107 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.843 step_s:0.849 smp/s:2 mem_gb:29.83 video_mse:0.139 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:25:40 ot_train.py:894 step:400 smpl:800 ep:2 epch:0.02 loss:0.153 grdn:0.069 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.856 smp/s:2 mem_gb:29.83 video_mse:0.152 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:25:58 ot_train.py:894 step:420 smpl:840 ep:2 epch:0.02 loss:0.142 grdn:0.095 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:29.83 video_mse:0.141 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:26:15 ot_train.py:894 step:440 smpl:880 ep:2 epch:0.02 loss:0.140 grdn:0.076 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.844 step_s:0.850 smp/s:2 mem_gb:29.83 video_mse:0.139 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:26:32 ot_train.py:894 step:460 smpl:920 ep:2 epch:0.02 loss:0.134 grdn:0.048 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:29.83 video_mse:0.133 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:26:49 ot_train.py:894 step:480 smpl:960 ep:2 epch:0.02 loss:0.135 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.854 step_s:0.860 smp/s:2 mem_gb:29.83 video_mse:0.135 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:27:06 ot_train.py:894 step:500 smpl:1K ep:2 epch:0.02 loss:0.137 grdn:0.101 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:29.83 video_mse:0.136 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 18:41:58 ot_train.py:928 step 500: eval_loss=0.1473
+INFO 2026-12-01 18:42:15 ot_train.py:894 step:520 smpl:1K ep:2 epch:0.02 loss:0.156 grdn:0.096 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.844 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.156 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:42:33 ot_train.py:894 step:540 smpl:1K ep:3 epch:0.03 loss:0.159 grdn:0.107 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.860 step_s:0.866 smp/s:2 mem_gb:30.52 video_mse:0.158 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:42:50 ot_train.py:894 step:560 smpl:1K ep:3 epch:0.03 loss:0.142 grdn:0.086 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.142 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:43:07 ot_train.py:894 step:580 smpl:1K ep:3 epch:0.03 loss:0.145 grdn:0.107 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.844 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.144 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:43:24 ot_train.py:894 step:600 smpl:1K ep:3 epch:0.03 loss:0.149 grdn:0.099 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:30.52 video_mse:0.148 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 18:43:41 ot_train.py:894 step:620 smpl:1K ep:3 epch:0.03 loss:0.136 grdn:0.074 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.135 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:43:58 ot_train.py:894 step:640 smpl:1K ep:3 epch:0.03 loss:0.131 grdn:0.095 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.845 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.130 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:44:15 ot_train.py:894 step:660 smpl:1K ep:3 epch:0.03 loss:0.141 grdn:0.076 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.140 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:44:32 ot_train.py:894 step:680 smpl:1K ep:3 epch:0.03 loss:0.130 grdn:0.054 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.856 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.130 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:44:50 ot_train.py:894 step:700 smpl:1K ep:3 epch:0.03 loss:0.139 grdn:0.054 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.848 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.138 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:45:07 ot_train.py:894 step:720 smpl:1K ep:3 epch:0.03 loss:0.154 grdn:0.100 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.845 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.153 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:45:24 ot_train.py:894 step:740 smpl:1K ep:3 epch:0.03 loss:0.132 grdn:0.150 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.131 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:45:41 ot_train.py:894 step:760 smpl:2K ep:4 epch:0.04 loss:0.138 grdn:0.094 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.852 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.138 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:45:58 ot_train.py:894 step:780 smpl:2K ep:4 epch:0.04 loss:0.136 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.135 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:46:15 ot_train.py:894 step:800 smpl:2K ep:4 epch:0.04 loss:0.136 grdn:0.069 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.859 step_s:0.866 smp/s:2 mem_gb:30.52 video_mse:0.136 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:46:32 ot_train.py:894 step:820 smpl:2K ep:4 epch:0.04 loss:0.128 grdn:0.032 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.844 step_s:0.850 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 18:46:49 ot_train.py:894 step:840 smpl:2K ep:4 epch:0.04 loss:0.145 grdn:0.034 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.846 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.145 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:47:07 ot_train.py:894 step:860 smpl:2K ep:4 epch:0.04 loss:0.141 grdn:0.099 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.864 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.140 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 18:47:24 ot_train.py:894 step:880 smpl:2K ep:4 epch:0.04 loss:0.134 grdn:0.081 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.134 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:47:41 ot_train.py:894 step:900 smpl:2K ep:4 epch:0.04 loss:0.144 grdn:0.110 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.844 step_s:0.850 smp/s:2 mem_gb:30.52 video_mse:0.143 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:47:58 ot_train.py:894 step:920 smpl:2K ep:4 epch:0.04 loss:0.124 grdn:0.083 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.854 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:48:15 ot_train.py:894 step:940 smpl:2K ep:4 epch:0.04 loss:0.141 grdn:0.071 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.140 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:48:33 ot_train.py:894 step:960 smpl:2K ep:4 epch:0.05 loss:0.133 grdn:0.095 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.133 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:48:50 ot_train.py:894 step:980 smpl:2K ep:5 epch:0.05 loss:0.141 grdn:0.117 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.141 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 18:49:07 ot_train.py:894 step:1K smpl:2K ep:5 epch:0.05 loss:0.136 grdn:0.076 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.844 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.136 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:03:32 ot_train.py:928 step 1000: eval_loss=0.1388
+INFO 2026-12-01 19:03:49 ot_train.py:894 step:1K smpl:2K ep:5 epch:0.05 loss:0.148 grdn:0.064 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.147 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:04:07 ot_train.py:894 step:1K smpl:2K ep:5 epch:0.05 loss:0.125 grdn:0.030 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:04:24 ot_train.py:894 step:1K smpl:2K ep:5 epch:0.05 loss:0.147 grdn:0.075 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.858 step_s:0.865 smp/s:2 mem_gb:30.52 video_mse:0.146 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:04:41 ot_train.py:894 step:1K smpl:2K ep:5 epch:0.05 loss:0.133 grdn:0.039 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.845 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.133 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:04:58 ot_train.py:894 step:1K smpl:2K ep:5 epch:0.05 loss:0.134 grdn:0.051 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.133 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:05:15 ot_train.py:894 step:1K smpl:2K ep:5 epch:0.05 loss:0.139 grdn:0.059 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.852 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.139 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:05:32 ot_train.py:894 step:1K smpl:2K ep:5 epch:0.05 loss:0.150 grdn:0.094 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.150 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:05:50 ot_train.py:894 step:1K smpl:2K ep:5 epch:0.05 loss:0.128 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.860 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:06:07 ot_train.py:894 step:1K smpl:2K ep:5 epch:0.06 loss:0.151 grdn:0.062 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.151 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:06:24 ot_train.py:894 step:1K smpl:2K ep:6 epch:0.06 loss:0.132 grdn:0.051 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.132 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:06:41 ot_train.py:894 step:1K smpl:2K ep:6 epch:0.06 loss:0.135 grdn:0.038 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.852 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.135 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:06:58 ot_train.py:894 step:1K smpl:2K ep:6 epch:0.06 loss:0.125 grdn:0.044 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:07:15 ot_train.py:894 step:1K smpl:3K ep:6 epch:0.06 loss:0.135 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.134 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:07:32 ot_train.py:894 step:1K smpl:3K ep:6 epch:0.06 loss:0.131 grdn:0.047 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.130 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:07:50 ot_train.py:894 step:1K smpl:3K ep:6 epch:0.06 loss:0.128 grdn:0.077 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:08:07 ot_train.py:894 step:1K smpl:3K ep:6 epch:0.06 loss:0.138 grdn:0.039 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.854 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.138 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:08:24 ot_train.py:894 step:1K smpl:3K ep:6 epch:0.06 loss:0.137 grdn:0.059 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.136 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:08:41 ot_train.py:894 step:1K smpl:3K ep:6 epch:0.06 loss:0.139 grdn:0.087 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.845 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.139 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:08:58 ot_train.py:894 step:1K smpl:3K ep:6 epch:0.06 loss:0.124 grdn:0.065 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.123 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:09:15 ot_train.py:894 step:1K smpl:3K ep:7 epch:0.07 loss:0.143 grdn:0.074 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.843 step_s:0.850 smp/s:2 mem_gb:30.52 video_mse:0.143 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:09:32 ot_train.py:894 step:1K smpl:3K ep:7 epch:0.07 loss:0.130 grdn:0.073 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.130 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:09:49 ot_train.py:894 step:1K smpl:3K ep:7 epch:0.07 loss:0.130 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.851 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.130 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:10:06 ot_train.py:894 step:1K smpl:3K ep:7 epch:0.07 loss:0.129 grdn:0.064 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.843 step_s:0.850 smp/s:2 mem_gb:30.52 video_mse:0.129 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:10:23 ot_train.py:894 step:1K smpl:3K ep:7 epch:0.07 loss:0.117 grdn:0.103 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.843 step_s:0.849 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:10:40 ot_train.py:894 step:2K smpl:3K ep:7 epch:0.07 loss:0.133 grdn:0.102 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.852 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.133 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:25:05 ot_train.py:928 step 1500: eval_loss=0.1340
+INFO 2026-12-01 19:25:22 ot_train.py:894 step:2K smpl:3K ep:7 epch:0.07 loss:0.129 grdn:0.113 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.852 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:25:40 ot_train.py:894 step:2K smpl:3K ep:7 epch:0.07 loss:0.130 grdn:0.119 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:30.52 video_mse:0.130 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:25:57 ot_train.py:894 step:2K smpl:3K ep:7 epch:0.07 loss:0.133 grdn:0.122 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.133 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:26:14 ot_train.py:894 step:2K smpl:3K ep:7 epch:0.07 loss:0.137 grdn:0.088 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.844 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.137 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:26:33 ot_train.py:894 step:2K smpl:3K ep:7 epch:0.08 loss:0.141 grdn:0.128 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.916 step_s:0.924 smp/s:2 mem_gb:30.52 video_mse:0.140 action_mse:0.003 n_valid_windows:2.000
+INFO 2026-12-01 19:26:50 ot_train.py:894 step:2K smpl:3K ep:8 epch:0.08 loss:0.128 grdn:0.079 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.853 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.127 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:27:07 ot_train.py:894 step:2K smpl:3K ep:8 epch:0.08 loss:0.135 grdn:0.087 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.134 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:27:24 ot_train.py:894 step:2K smpl:3K ep:8 epch:0.08 loss:0.134 grdn:0.379 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.849 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.130 action_mse:0.006 n_valid_windows:2.000
+INFO 2026-12-01 19:27:41 ot_train.py:894 step:2K smpl:3K ep:8 epch:0.08 loss:0.123 grdn:0.213 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.852 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 19:27:58 ot_train.py:894 step:2K smpl:3K ep:8 epch:0.08 loss:0.129 grdn:0.118 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.843 step_s:0.850 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:28:15 ot_train.py:894 step:2K smpl:3K ep:8 epch:0.08 loss:0.130 grdn:0.122 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.842 step_s:0.849 smp/s:2 mem_gb:30.52 video_mse:0.129 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:28:32 ot_train.py:894 step:2K smpl:3K ep:8 epch:0.08 loss:0.133 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.858 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.133 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:28:49 ot_train.py:894 step:2K smpl:4K ep:8 epch:0.08 loss:0.133 grdn:0.084 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.844 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.133 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:29:07 ot_train.py:894 step:2K smpl:4K ep:8 epch:0.08 loss:0.119 grdn:0.097 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.845 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:29:24 ot_train.py:894 step:2K smpl:4K ep:8 epch:0.08 loss:0.130 grdn:0.066 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.852 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.130 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:29:41 ot_train.py:894 step:2K smpl:4K ep:8 epch:0.09 loss:0.123 grdn:0.069 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.845 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:29:58 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.09 loss:0.125 grdn:0.087 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:30:15 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.09 loss:0.126 grdn:0.085 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.126 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:30:32 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.09 loss:0.123 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.844 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.123 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:30:49 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.09 loss:0.126 grdn:0.062 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.849 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.126 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:31:07 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.09 loss:0.126 grdn:0.069 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.907 step_s:0.914 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:31:26 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.09 loss:0.122 grdn:0.035 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.902 step_s:0.909 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:31:43 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.09 loss:0.127 grdn:0.060 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.127 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:32:00 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.09 loss:0.134 grdn:0.158 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.853 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.133 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 19:32:17 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.09 loss:0.129 grdn:0.113 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:46:42 ot_train.py:928 step 2000: eval_loss=0.1307
+INFO 2026-12-01 19:46:42 ot_train.py:936 Checkpoint policy after step 2000
+INFO 2026-12-01 19:47:06 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.10 loss:0.125 grdn:0.125 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.852 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:47:23 ot_train.py:894 step:2K smpl:4K ep:9 epch:0.10 loss:0.131 grdn:0.144 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.858 step_s:0.865 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.006 n_valid_windows:2.000
+INFO 2026-12-01 19:47:40 ot_train.py:894 step:2K smpl:4K ep:10 epch:0.10 loss:0.138 grdn:0.097 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.138 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:47:57 ot_train.py:894 step:2K smpl:4K ep:10 epch:0.10 loss:0.114 grdn:0.065 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:48:15 ot_train.py:894 step:2K smpl:4K ep:10 epch:0.10 loss:0.128 grdn:0.114 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.862 step_s:0.869 smp/s:2 mem_gb:30.52 video_mse:0.127 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:48:32 ot_train.py:894 step:2K smpl:4K ep:10 epch:0.10 loss:0.125 grdn:0.137 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:48:49 ot_train.py:894 step:2K smpl:4K ep:10 epch:0.10 loss:0.123 grdn:0.091 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.846 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:49:06 ot_train.py:894 step:2K smpl:4K ep:10 epch:0.10 loss:0.115 grdn:0.053 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:49:24 ot_train.py:894 step:2K smpl:4K ep:10 epch:0.10 loss:0.128 grdn:0.048 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.127 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:49:41 ot_train.py:894 step:2K smpl:4K ep:10 epch:0.10 loss:0.129 grdn:0.067 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.129 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:49:58 ot_train.py:894 step:2K smpl:4K ep:10 epch:0.10 loss:0.114 grdn:0.047 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.860 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:50:15 ot_train.py:894 step:2K smpl:4K ep:10 epch:0.11 loss:0.128 grdn:0.085 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.854 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:50:32 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.11 loss:0.123 grdn:0.060 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:50:49 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.11 loss:0.116 grdn:0.082 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:51:07 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.11 loss:0.125 grdn:0.068 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:51:24 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.11 loss:0.132 grdn:0.072 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.131 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 19:51:41 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.11 loss:0.127 grdn:0.082 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.126 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:51:58 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.11 loss:0.138 grdn:0.068 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.860 step_s:0.867 smp/s:2 mem_gb:30.52 video_mse:0.138 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:52:15 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.11 loss:0.117 grdn:0.064 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:52:32 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.11 loss:0.119 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:52:50 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.11 loss:0.131 grdn:0.081 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.862 step_s:0.868 smp/s:2 mem_gb:30.52 video_mse:0.131 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 19:53:07 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.11 loss:0.117 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:53:24 ot_train.py:894 step:2K smpl:5K ep:11 epch:0.12 loss:0.119 grdn:0.039 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.119 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:53:41 ot_train.py:894 step:2K smpl:5K ep:12 epch:0.12 loss:0.115 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 19:53:58 ot_train.py:894 step:2K smpl:5K ep:12 epch:0.12 loss:0.124 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:08:25 ot_train.py:928 step 2500: eval_loss=0.1265
+INFO 2026-12-01 20:08:42 ot_train.py:894 step:3K smpl:5K ep:12 epch:0.12 loss:0.119 grdn:0.053 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.854 step_s:0.860 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:08:59 ot_train.py:894 step:3K smpl:5K ep:12 epch:0.12 loss:0.112 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:09:16 ot_train.py:894 step:3K smpl:5K ep:12 epch:0.12 loss:0.128 grdn:0.052 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.127 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:09:34 ot_train.py:894 step:3K smpl:5K ep:12 epch:0.12 loss:0.144 grdn:0.050 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.144 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:09:51 ot_train.py:894 step:3K smpl:5K ep:12 epch:0.12 loss:0.123 grdn:0.070 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.854 step_s:0.860 smp/s:2 mem_gb:30.52 video_mse:0.123 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:10:08 ot_train.py:894 step:3K smpl:5K ep:12 epch:0.12 loss:0.128 grdn:0.073 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.127 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:10:25 ot_train.py:894 step:3K smpl:5K ep:12 epch:0.12 loss:0.138 grdn:0.125 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.138 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:10:42 ot_train.py:894 step:3K smpl:5K ep:12 epch:0.13 loss:0.126 grdn:0.067 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.126 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:10:59 ot_train.py:894 step:3K smpl:5K ep:12 epch:0.13 loss:0.112 grdn:0.073 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.854 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:11:16 ot_train.py:894 step:3K smpl:5K ep:13 epch:0.13 loss:0.125 grdn:0.069 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.845 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:11:33 ot_train.py:894 step:3K smpl:5K ep:13 epch:0.13 loss:0.116 grdn:0.051 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:11:51 ot_train.py:894 step:3K smpl:5K ep:13 epch:0.13 loss:0.124 grdn:0.072 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:12:08 ot_train.py:894 step:3K smpl:6K ep:13 epch:0.13 loss:0.122 grdn:0.049 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:12:25 ot_train.py:894 step:3K smpl:6K ep:13 epch:0.13 loss:0.123 grdn:0.051 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.123 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:12:42 ot_train.py:894 step:3K smpl:6K ep:13 epch:0.13 loss:0.113 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:12:59 ot_train.py:894 step:3K smpl:6K ep:13 epch:0.13 loss:0.122 grdn:0.064 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.121 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:13:16 ot_train.py:894 step:3K smpl:6K ep:13 epch:0.13 loss:0.146 grdn:0.058 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.852 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.146 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:13:34 ot_train.py:894 step:3K smpl:6K ep:13 epch:0.13 loss:0.128 grdn:0.069 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.859 step_s:0.866 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:13:51 ot_train.py:894 step:3K smpl:6K ep:13 epch:0.14 loss:0.119 grdn:0.045 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:14:08 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.14 loss:0.129 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.845 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.129 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:14:25 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.14 loss:0.117 grdn:0.046 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.854 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:14:42 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.14 loss:0.114 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:14:59 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.14 loss:0.132 grdn:0.060 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.132 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:15:17 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.14 loss:0.118 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:15:34 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.14 loss:0.131 grdn:0.049 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.131 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:30:03 ot_train.py:928 step 3000: eval_loss=0.1272
+INFO 2026-12-01 20:30:20 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.14 loss:0.128 grdn:0.069 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.845 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.127 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:30:37 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.14 loss:0.133 grdn:0.063 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.133 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:30:54 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.14 loss:0.112 grdn:0.040 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.845 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:31:11 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.14 loss:0.129 grdn:0.053 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.129 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:31:28 ot_train.py:894 step:3K smpl:6K ep:14 epch:0.15 loss:0.111 grdn:0.063 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.853 step_s:0.860 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:31:45 ot_train.py:894 step:3K smpl:6K ep:15 epch:0.15 loss:0.124 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:32:02 ot_train.py:894 step:3K smpl:6K ep:15 epch:0.15 loss:0.125 grdn:0.052 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:32:20 ot_train.py:894 step:3K smpl:6K ep:15 epch:0.15 loss:0.115 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:32:37 ot_train.py:894 step:3K smpl:6K ep:15 epch:0.15 loss:0.114 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:32:54 ot_train.py:894 step:3K smpl:6K ep:15 epch:0.15 loss:0.122 grdn:0.062 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:33:11 ot_train.py:894 step:3K smpl:6K ep:15 epch:0.15 loss:0.119 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:30.52 video_mse:0.119 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:33:28 ot_train.py:894 step:3K smpl:6K ep:15 epch:0.15 loss:0.115 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:33:45 ot_train.py:894 step:3K smpl:7K ep:15 epch:0.15 loss:0.121 grdn:0.054 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.121 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:34:03 ot_train.py:894 step:3K smpl:7K ep:15 epch:0.15 loss:0.112 grdn:0.064 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:34:20 ot_train.py:894 step:3K smpl:7K ep:15 epch:0.16 loss:0.129 grdn:0.072 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:34:37 ot_train.py:894 step:3K smpl:7K ep:15 epch:0.16 loss:0.118 grdn:0.038 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.860 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:34:54 ot_train.py:894 step:3K smpl:7K ep:16 epch:0.16 loss:0.121 grdn:0.039 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.121 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:35:11 ot_train.py:894 step:3K smpl:7K ep:16 epch:0.16 loss:0.122 grdn:0.037 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:35:28 ot_train.py:894 step:3K smpl:7K ep:16 epch:0.16 loss:0.126 grdn:0.088 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:35:45 ot_train.py:894 step:3K smpl:7K ep:16 epch:0.16 loss:0.115 grdn:0.080 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.849 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:36:03 ot_train.py:894 step:3K smpl:7K ep:16 epch:0.16 loss:0.117 grdn:0.081 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:36:20 ot_train.py:894 step:3K smpl:7K ep:16 epch:0.16 loss:0.122 grdn:0.108 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:36:37 ot_train.py:894 step:3K smpl:7K ep:16 epch:0.16 loss:0.122 grdn:0.109 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.860 smp/s:2 mem_gb:30.52 video_mse:0.121 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:36:54 ot_train.py:894 step:3K smpl:7K ep:16 epch:0.16 loss:0.140 grdn:0.072 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.139 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:37:11 ot_train.py:894 step:4K smpl:7K ep:16 epch:0.16 loss:0.109 grdn:0.034 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:51:38 ot_train.py:928 step 3500: eval_loss=0.1238
+INFO 2026-12-01 20:51:55 ot_train.py:894 step:4K smpl:7K ep:16 epch:0.17 loss:0.126 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.863 step_s:0.869 smp/s:2 mem_gb:30.52 video_mse:0.126 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:52:12 ot_train.py:894 step:4K smpl:7K ep:16 epch:0.17 loss:0.114 grdn:0.156 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.845 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:52:29 ot_train.py:894 step:4K smpl:7K ep:17 epch:0.17 loss:0.120 grdn:0.076 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.852 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.120 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:52:47 ot_train.py:894 step:4K smpl:7K ep:17 epch:0.17 loss:0.117 grdn:0.064 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:53:04 ot_train.py:894 step:4K smpl:7K ep:17 epch:0.17 loss:0.112 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.844 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:53:21 ot_train.py:894 step:4K smpl:7K ep:17 epch:0.17 loss:0.117 grdn:0.061 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:53:38 ot_train.py:894 step:4K smpl:7K ep:17 epch:0.17 loss:0.126 grdn:0.083 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.852 smp/s:2 mem_gb:30.52 video_mse:0.126 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:53:55 ot_train.py:894 step:4K smpl:7K ep:17 epch:0.17 loss:0.114 grdn:0.076 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:54:12 ot_train.py:894 step:4K smpl:7K ep:17 epch:0.17 loss:0.116 grdn:0.092 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:54:29 ot_train.py:894 step:4K smpl:7K ep:17 epch:0.17 loss:0.118 grdn:0.097 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:54:46 ot_train.py:894 step:4K smpl:7K ep:17 epch:0.17 loss:0.121 grdn:0.067 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.858 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.121 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:55:04 ot_train.py:894 step:4K smpl:7K ep:17 epch:0.18 loss:0.121 grdn:0.075 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.120 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:55:21 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.18 loss:0.117 grdn:0.074 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:55:38 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.18 loss:0.120 grdn:0.078 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.120 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:55:55 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.18 loss:0.111 grdn:0.068 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.110 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:56:12 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.18 loss:0.122 grdn:0.031 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.852 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:56:29 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.18 loss:0.125 grdn:0.044 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:56:47 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.18 loss:0.116 grdn:0.054 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:57:04 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.18 loss:0.121 grdn:0.037 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.121 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:57:21 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.18 loss:0.132 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.132 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:57:38 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.18 loss:0.119 grdn:0.033 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.859 step_s:0.866 smp/s:2 mem_gb:30.52 video_mse:0.119 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:57:55 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.19 loss:0.122 grdn:0.063 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 20:58:12 ot_train.py:894 step:4K smpl:8K ep:18 epch:0.19 loss:0.127 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.126 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:58:29 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.19 loss:0.130 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.130 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 20:58:47 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.19 loss:0.125 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.845 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:13:14 ot_train.py:928 step 4000: eval_loss=0.1241
+INFO 2026-12-01 21:13:14 ot_train.py:936 Checkpoint policy after step 4000
+INFO 2026-12-01 21:13:38 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.19 loss:0.127 grdn:0.093 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.004 n_valid_windows:2.000
+INFO 2026-12-01 21:13:55 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.19 loss:0.125 grdn:0.112 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:14:12 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.19 loss:0.119 grdn:0.081 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:14:29 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.19 loss:0.110 grdn:0.113 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.860 smp/s:2 mem_gb:30.52 video_mse:0.110 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:14:47 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.19 loss:0.127 grdn:0.074 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:30.52 video_mse:0.127 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:15:04 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.19 loss:0.120 grdn:0.072 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.120 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:15:21 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.19 loss:0.112 grdn:0.071 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.847 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:15:38 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.20 loss:0.116 grdn:0.049 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.859 step_s:0.865 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:15:55 ot_train.py:894 step:4K smpl:8K ep:19 epch:0.20 loss:0.124 grdn:0.059 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.848 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.123 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:16:12 ot_train.py:894 step:4K smpl:8K ep:20 epch:0.20 loss:0.108 grdn:0.071 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.847 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:16:30 ot_train.py:894 step:4K smpl:8K ep:20 epch:0.20 loss:0.114 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.861 step_s:0.868 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:16:47 ot_train.py:894 step:4K smpl:8K ep:20 epch:0.20 loss:0.119 grdn:0.138 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 21:17:04 ot_train.py:894 step:4K smpl:9K ep:20 epch:0.20 loss:0.123 grdn:0.163 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.854 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:17:21 ot_train.py:894 step:4K smpl:9K ep:20 epch:0.20 loss:0.123 grdn:0.073 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.862 step_s:0.869 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:17:38 ot_train.py:894 step:4K smpl:9K ep:20 epch:0.20 loss:0.105 grdn:0.068 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.845 step_s:0.851 smp/s:2 mem_gb:30.52 video_mse:0.104 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:17:55 ot_train.py:894 step:4K smpl:9K ep:20 epch:0.20 loss:0.115 grdn:0.094 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.843 step_s:0.850 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:18:12 ot_train.py:894 step:4K smpl:9K ep:20 epch:0.20 loss:0.120 grdn:0.082 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.852 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.119 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:18:29 ot_train.py:894 step:4K smpl:9K ep:20 epch:0.21 loss:0.125 grdn:0.065 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:18:47 ot_train.py:894 step:4K smpl:9K ep:20 epch:0.21 loss:0.120 grdn:0.046 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.120 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:19:04 ot_train.py:894 step:4K smpl:9K ep:20 epch:0.21 loss:0.112 grdn:0.045 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:19:21 ot_train.py:894 step:4K smpl:9K ep:21 epch:0.21 loss:0.117 grdn:0.038 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:19:38 ot_train.py:894 step:4K smpl:9K ep:21 epch:0.21 loss:0.122 grdn:0.067 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:19:55 ot_train.py:894 step:4K smpl:9K ep:21 epch:0.21 loss:0.115 grdn:0.044 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:20:12 ot_train.py:894 step:4K smpl:9K ep:21 epch:0.21 loss:0.111 grdn:0.047 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:20:30 ot_train.py:894 step:4K smpl:9K ep:21 epch:0.21 loss:0.112 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.852 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:34:56 ot_train.py:928 step 4500: eval_loss=0.1214
+INFO 2026-12-01 21:35:13 ot_train.py:894 step:5K smpl:9K ep:21 epch:0.21 loss:0.107 grdn:0.138 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:35:30 ot_train.py:894 step:5K smpl:9K ep:21 epch:0.21 loss:0.134 grdn:0.073 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.134 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:35:47 ot_train.py:894 step:5K smpl:9K ep:21 epch:0.21 loss:0.129 grdn:0.097 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.851 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.129 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:36:04 ot_train.py:894 step:5K smpl:9K ep:21 epch:0.22 loss:0.114 grdn:0.083 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.850 step_s:0.857 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:36:22 ot_train.py:894 step:5K smpl:9K ep:21 epch:0.22 loss:0.112 grdn:0.079 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.864 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:36:39 ot_train.py:894 step:5K smpl:9K ep:22 epch:0.22 loss:0.124 grdn:0.081 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.854 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:36:56 ot_train.py:894 step:5K smpl:9K ep:22 epch:0.22 loss:0.109 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:37:13 ot_train.py:894 step:5K smpl:9K ep:22 epch:0.22 loss:0.114 grdn:0.037 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.854 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:37:30 ot_train.py:894 step:5K smpl:9K ep:22 epch:0.22 loss:0.109 grdn:0.035 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:37:48 ot_train.py:894 step:5K smpl:9K ep:22 epch:0.22 loss:0.115 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.862 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:38:05 ot_train.py:894 step:5K smpl:9K ep:22 epch:0.22 loss:0.125 grdn:0.049 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.858 step_s:0.865 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:38:22 ot_train.py:894 step:5K smpl:9K ep:22 epch:0.22 loss:0.117 grdn:0.052 lr:1.0e-04 data_s:0.004 prep_s:0.001 updt_s:0.843 step_s:0.850 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:38:39 ot_train.py:894 step:5K smpl:10K ep:22 epch:0.22 loss:0.108 grdn:0.082 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.849 step_s:0.856 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:38:56 ot_train.py:894 step:5K smpl:10K ep:22 epch:0.22 loss:0.127 grdn:0.125 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.127 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:39:13 ot_train.py:894 step:5K smpl:10K ep:22 epch:0.23 loss:0.113 grdn:0.072 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:39:31 ot_train.py:894 step:5K smpl:10K ep:22 epch:0.23 loss:0.119 grdn:0.088 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.852 step_s:0.858 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:39:48 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.23 loss:0.115 grdn:0.075 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.856 step_s:0.863 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:40:05 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.23 loss:0.116 grdn:0.115 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:40:22 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.23 loss:0.110 grdn:0.052 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.110 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:40:39 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.23 loss:0.120 grdn:0.063 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.852 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.120 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:40:56 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.23 loss:0.110 grdn:0.089 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.843 step_s:0.850 smp/s:2 mem_gb:30.52 video_mse:0.110 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:41:13 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.23 loss:0.117 grdn:0.050 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.847 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:41:30 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.23 loss:0.117 grdn:0.154 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.855 step_s:0.861 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:41:48 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.23 loss:0.116 grdn:0.071 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.853 step_s:0.859 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:42:05 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.24 loss:0.110 grdn:0.051 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.848 step_s:0.855 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:56:33 ot_train.py:928 step 5000: eval_loss=0.1212
+INFO 2026-12-01 21:56:51 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.24 loss:0.118 grdn:0.107 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.883 step_s:0.890 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:57:08 ot_train.py:894 step:5K smpl:10K ep:23 epch:0.24 loss:0.118 grdn:0.116 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.864 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:57:26 ot_train.py:894 step:5K smpl:10K ep:24 epch:0.24 loss:0.106 grdn:0.091 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.862 step_s:0.869 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:57:43 ot_train.py:894 step:5K smpl:10K ep:24 epch:0.24 loss:0.116 grdn:0.062 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:58:01 ot_train.py:894 step:5K smpl:10K ep:24 epch:0.24 loss:0.112 grdn:0.172 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:58:18 ot_train.py:894 step:5K smpl:10K ep:24 epch:0.24 loss:0.108 grdn:0.104 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:58:36 ot_train.py:894 step:5K smpl:10K ep:24 epch:0.24 loss:0.111 grdn:0.112 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.879 step_s:0.886 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 21:58:54 ot_train.py:894 step:5K smpl:10K ep:24 epch:0.24 loss:0.113 grdn:0.097 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.863 step_s:0.870 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:59:11 ot_train.py:894 step:5K smpl:10K ep:24 epch:0.24 loss:0.122 grdn:0.079 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.872 step_s:0.879 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:59:29 ot_train.py:894 step:5K smpl:10K ep:24 epch:0.24 loss:0.110 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.110 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 21:59:46 ot_train.py:894 step:5K smpl:10K ep:24 epch:0.25 loss:0.114 grdn:0.058 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.879 step_s:0.886 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:00:04 ot_train.py:894 step:5K smpl:10K ep:24 epch:0.25 loss:0.125 grdn:0.071 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.862 step_s:0.869 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:00:21 ot_train.py:894 step:5K smpl:11K ep:24 epch:0.25 loss:0.122 grdn:0.057 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.866 step_s:0.873 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:00:39 ot_train.py:894 step:5K smpl:11K ep:25 epch:0.25 loss:0.125 grdn:0.075 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:00:56 ot_train.py:894 step:5K smpl:11K ep:25 epch:0.25 loss:0.124 grdn:0.074 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:01:14 ot_train.py:894 step:5K smpl:11K ep:25 epch:0.25 loss:0.124 grdn:0.058 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:01:32 ot_train.py:894 step:5K smpl:11K ep:25 epch:0.25 loss:0.124 grdn:0.070 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.880 step_s:0.887 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:01:49 ot_train.py:894 step:5K smpl:11K ep:25 epch:0.25 loss:0.108 grdn:0.069 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.863 step_s:0.870 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:02:07 ot_train.py:894 step:5K smpl:11K ep:25 epch:0.25 loss:0.100 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.100 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:02:24 ot_train.py:894 step:5K smpl:11K ep:25 epch:0.25 loss:0.104 grdn:0.127 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.102 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 22:02:42 ot_train.py:894 step:5K smpl:11K ep:25 epch:0.25 loss:0.116 grdn:0.197 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:03:00 ot_train.py:894 step:5K smpl:11K ep:25 epch:0.26 loss:0.119 grdn:0.147 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:03:17 ot_train.py:894 step:5K smpl:11K ep:25 epch:0.26 loss:0.115 grdn:0.162 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.886 step_s:0.893 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:03:35 ot_train.py:894 step:5K smpl:11K ep:26 epch:0.26 loss:0.122 grdn:0.157 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:03:52 ot_train.py:894 step:6K smpl:11K ep:26 epch:0.26 loss:0.111 grdn:0.090 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:18:40 ot_train.py:928 step 5500: eval_loss=0.1203
+INFO 2026-12-01 22:18:58 ot_train.py:894 step:6K smpl:11K ep:26 epch:0.26 loss:0.136 grdn:0.113 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.865 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.136 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:19:15 ot_train.py:894 step:6K smpl:11K ep:26 epch:0.26 loss:0.111 grdn:0.114 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.875 step_s:0.882 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:19:33 ot_train.py:894 step:6K smpl:11K ep:26 epch:0.26 loss:0.114 grdn:0.086 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:19:51 ot_train.py:894 step:6K smpl:11K ep:26 epch:0.26 loss:0.126 grdn:0.060 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.126 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:20:08 ot_train.py:894 step:6K smpl:11K ep:26 epch:0.26 loss:0.108 grdn:0.054 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.882 step_s:0.889 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:20:26 ot_train.py:894 step:6K smpl:11K ep:26 epch:0.26 loss:0.103 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.103 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:20:43 ot_train.py:894 step:6K smpl:11K ep:26 epch:0.27 loss:0.118 grdn:0.039 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:21:01 ot_train.py:894 step:6K smpl:11K ep:26 epch:0.27 loss:0.118 grdn:0.057 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:21:18 ot_train.py:894 step:6K smpl:11K ep:26 epch:0.27 loss:0.113 grdn:0.088 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:21:37 ot_train.py:894 step:6K smpl:11K ep:27 epch:0.27 loss:0.120 grdn:0.144 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.928 step_s:0.935 smp/s:2 mem_gb:30.52 video_mse:0.119 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:21:58 ot_train.py:894 step:6K smpl:11K ep:27 epch:0.27 loss:0.112 grdn:0.096 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:1.009 step_s:1.017 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:22:15 ot_train.py:894 step:6K smpl:11K ep:27 epch:0.27 loss:0.116 grdn:0.065 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:22:33 ot_train.py:894 step:6K smpl:12K ep:27 epch:0.27 loss:0.119 grdn:0.078 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.872 step_s:0.879 smp/s:2 mem_gb:30.52 video_mse:0.119 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:22:51 ot_train.py:894 step:6K smpl:12K ep:27 epch:0.27 loss:0.109 grdn:0.045 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.888 step_s:0.895 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:23:08 ot_train.py:894 step:6K smpl:12K ep:27 epch:0.27 loss:0.117 grdn:0.062 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.866 step_s:0.873 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:23:25 ot_train.py:894 step:6K smpl:12K ep:27 epch:0.27 loss:0.113 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:23:43 ot_train.py:894 step:6K smpl:12K ep:27 epch:0.27 loss:0.115 grdn:0.035 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.880 step_s:0.887 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:24:01 ot_train.py:894 step:6K smpl:12K ep:27 epch:0.28 loss:0.127 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.127 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:24:18 ot_train.py:894 step:6K smpl:12K ep:27 epch:0.28 loss:0.114 grdn:0.045 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:24:36 ot_train.py:894 step:6K smpl:12K ep:27 epch:0.28 loss:0.119 grdn:0.061 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.882 step_s:0.889 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:24:53 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.28 loss:0.108 grdn:0.054 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.861 step_s:0.868 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:25:11 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.28 loss:0.123 grdn:0.053 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:25:29 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.28 loss:0.115 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.877 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:25:46 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.28 loss:0.109 grdn:0.046 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.878 step_s:0.885 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:26:04 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.28 loss:0.109 grdn:0.040 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.862 step_s:0.869 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:40:53 ot_train.py:928 step 6000: eval_loss=0.1183
+INFO 2026-12-01 22:40:53 ot_train.py:936 Checkpoint policy after step 6000
+INFO 2026-12-01 22:41:17 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.28 loss:0.118 grdn:0.046 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:41:34 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.28 loss:0.111 grdn:0.029 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.864 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:41:52 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.29 loss:0.117 grdn:0.100 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.877 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:42:10 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.29 loss:0.111 grdn:0.094 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:42:29 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.29 loss:0.121 grdn:0.077 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.939 step_s:0.947 smp/s:2 mem_gb:30.52 video_mse:0.121 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:42:46 ot_train.py:894 step:6K smpl:12K ep:28 epch:0.29 loss:0.117 grdn:0.126 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 22:43:04 ot_train.py:894 step:6K smpl:12K ep:29 epch:0.29 loss:0.110 grdn:0.183 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:43:21 ot_train.py:894 step:6K smpl:12K ep:29 epch:0.29 loss:0.116 grdn:0.128 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:43:39 ot_train.py:894 step:6K smpl:12K ep:29 epch:0.29 loss:0.123 grdn:0.077 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.875 step_s:0.882 smp/s:2 mem_gb:30.52 video_mse:0.123 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:43:57 ot_train.py:894 step:6K smpl:12K ep:29 epch:0.29 loss:0.117 grdn:0.100 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.875 step_s:0.882 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.002 n_valid_windows:2.000
+INFO 2026-12-01 22:44:14 ot_train.py:894 step:6K smpl:12K ep:29 epch:0.29 loss:0.125 grdn:0.060 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.884 step_s:0.891 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:44:32 ot_train.py:894 step:6K smpl:12K ep:29 epch:0.29 loss:0.124 grdn:0.112 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:44:49 ot_train.py:894 step:6K smpl:13K ep:29 epch:0.29 loss:0.112 grdn:0.097 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:45:07 ot_train.py:894 step:6K smpl:13K ep:29 epch:0.30 loss:0.118 grdn:0.080 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.883 step_s:0.891 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:45:25 ot_train.py:894 step:6K smpl:13K ep:29 epch:0.30 loss:0.106 grdn:0.072 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.105 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:45:42 ot_train.py:894 step:6K smpl:13K ep:29 epch:0.30 loss:0.111 grdn:0.095 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.110 action_mse:0.003 n_valid_windows:2.000
+INFO 2026-12-01 22:46:00 ot_train.py:894 step:6K smpl:13K ep:30 epch:0.30 loss:0.103 grdn:0.081 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.872 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.103 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:46:18 ot_train.py:894 step:6K smpl:13K ep:30 epch:0.30 loss:0.110 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.880 step_s:0.887 smp/s:2 mem_gb:30.52 video_mse:0.110 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:46:35 ot_train.py:894 step:6K smpl:13K ep:30 epch:0.30 loss:0.124 grdn:0.031 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.879 smp/s:2 mem_gb:30.52 video_mse:0.124 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:46:53 ot_train.py:894 step:6K smpl:13K ep:30 epch:0.30 loss:0.115 grdn:0.033 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.877 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:47:11 ot_train.py:894 step:6K smpl:13K ep:30 epch:0.30 loss:0.126 grdn:0.128 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.886 step_s:0.893 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:47:28 ot_train.py:894 step:6K smpl:13K ep:30 epch:0.30 loss:0.117 grdn:0.075 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.877 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:47:46 ot_train.py:894 step:6K smpl:13K ep:30 epch:0.30 loss:0.108 grdn:0.071 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.877 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 22:48:04 ot_train.py:894 step:6K smpl:13K ep:30 epch:0.30 loss:0.109 grdn:0.047 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.879 step_s:0.887 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 22:48:21 ot_train.py:894 step:6K smpl:13K ep:30 epch:0.31 loss:0.116 grdn:0.057 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:03:14 ot_train.py:928 step 6500: eval_loss=0.1182
+INFO 2026-12-01 23:03:32 ot_train.py:894 step:7K smpl:13K ep:30 epch:0.31 loss:0.113 grdn:0.102 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.879 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 23:03:50 ot_train.py:894 step:7K smpl:13K ep:30 epch:0.31 loss:0.120 grdn:0.080 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.885 step_s:0.892 smp/s:2 mem_gb:30.52 video_mse:0.120 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:04:07 ot_train.py:894 step:7K smpl:13K ep:31 epch:0.31 loss:0.122 grdn:0.060 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.879 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:04:25 ot_train.py:894 step:7K smpl:13K ep:31 epch:0.31 loss:0.108 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:04:43 ot_train.py:894 step:7K smpl:13K ep:31 epch:0.31 loss:0.107 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.882 step_s:0.889 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:05:00 ot_train.py:894 step:7K smpl:13K ep:31 epch:0.31 loss:0.108 grdn:0.050 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.879 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:05:18 ot_train.py:894 step:7K smpl:13K ep:31 epch:0.31 loss:0.122 grdn:0.048 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:05:36 ot_train.py:894 step:7K smpl:13K ep:31 epch:0.31 loss:0.106 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.878 step_s:0.885 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:05:53 ot_train.py:894 step:7K smpl:13K ep:31 epch:0.31 loss:0.107 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.877 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:06:11 ot_train.py:894 step:7K smpl:13K ep:31 epch:0.32 loss:0.117 grdn:0.070 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.882 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:06:29 ot_train.py:894 step:7K smpl:13K ep:31 epch:0.32 loss:0.108 grdn:0.071 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:06:46 ot_train.py:894 step:7K smpl:13K ep:31 epch:0.32 loss:0.114 grdn:0.049 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.880 step_s:0.888 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:07:04 ot_train.py:894 step:7K smpl:14K ep:31 epch:0.32 loss:0.107 grdn:0.048 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.867 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:07:21 ot_train.py:894 step:7K smpl:14K ep:32 epch:0.32 loss:0.114 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:07:39 ot_train.py:894 step:7K smpl:14K ep:32 epch:0.32 loss:0.109 grdn:0.057 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.878 step_s:0.886 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:07:57 ot_train.py:894 step:7K smpl:14K ep:32 epch:0.32 loss:0.115 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:08:14 ot_train.py:894 step:7K smpl:14K ep:32 epch:0.32 loss:0.122 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.121 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:08:32 ot_train.py:894 step:7K smpl:14K ep:32 epch:0.32 loss:0.115 grdn:0.028 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.886 step_s:0.893 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:08:50 ot_train.py:894 step:7K smpl:14K ep:32 epch:0.32 loss:0.114 grdn:0.039 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:09:07 ot_train.py:894 step:7K smpl:14K ep:32 epch:0.32 loss:0.112 grdn:0.045 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.878 step_s:0.885 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:09:25 ot_train.py:894 step:7K smpl:14K ep:32 epch:0.33 loss:0.126 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.881 step_s:0.889 smp/s:2 mem_gb:30.52 video_mse:0.126 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:09:43 ot_train.py:894 step:7K smpl:14K ep:32 epch:0.33 loss:0.109 grdn:0.046 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.872 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:10:01 ot_train.py:894 step:7K smpl:14K ep:32 epch:0.33 loss:0.114 grdn:0.039 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:10:18 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.33 loss:0.106 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:10:36 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.33 loss:0.116 grdn:0.037 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.886 step_s:0.894 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:25:31 ot_train.py:928 step 7000: eval_loss=0.1176
+INFO 2026-12-01 23:25:48 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.33 loss:0.103 grdn:0.052 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.103 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:26:06 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.33 loss:0.129 grdn:0.045 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.129 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:26:24 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.33 loss:0.115 grdn:0.051 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.897 step_s:0.905 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:26:42 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.33 loss:0.112 grdn:0.051 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.875 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:27:00 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.33 loss:0.114 grdn:0.040 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.878 step_s:0.886 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:27:18 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.33 loss:0.106 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.891 step_s:0.898 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:27:35 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.34 loss:0.120 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.120 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:27:53 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.34 loss:0.116 grdn:0.029 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:28:11 ot_train.py:894 step:7K smpl:14K ep:33 epch:0.34 loss:0.110 grdn:0.040 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.883 step_s:0.891 smp/s:2 mem_gb:30.52 video_mse:0.110 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:28:28 ot_train.py:894 step:7K smpl:14K ep:34 epch:0.34 loss:0.115 grdn:0.051 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:28:46 ot_train.py:894 step:7K smpl:14K ep:34 epch:0.34 loss:0.106 grdn:0.048 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.880 step_s:0.887 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:29:04 ot_train.py:894 step:7K smpl:14K ep:34 epch:0.34 loss:0.104 grdn:0.059 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.889 step_s:0.897 smp/s:2 mem_gb:30.52 video_mse:0.104 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:29:22 ot_train.py:894 step:7K smpl:15K ep:34 epch:0.34 loss:0.109 grdn:0.068 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.879 step_s:0.886 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:29:40 ot_train.py:894 step:7K smpl:15K ep:34 epch:0.34 loss:0.104 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.901 step_s:0.909 smp/s:2 mem_gb:30.52 video_mse:0.104 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:29:58 ot_train.py:894 step:7K smpl:15K ep:34 epch:0.34 loss:0.129 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.882 step_s:0.890 smp/s:2 mem_gb:30.52 video_mse:0.129 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:30:15 ot_train.py:894 step:7K smpl:15K ep:34 epch:0.34 loss:0.103 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.103 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:30:33 ot_train.py:894 step:7K smpl:15K ep:34 epch:0.35 loss:0.107 grdn:0.053 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:30:51 ot_train.py:894 step:7K smpl:15K ep:34 epch:0.35 loss:0.108 grdn:0.029 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.880 step_s:0.888 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:31:08 ot_train.py:894 step:7K smpl:15K ep:34 epch:0.35 loss:0.122 grdn:0.040 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.881 step_s:0.888 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:31:26 ot_train.py:894 step:7K smpl:15K ep:34 epch:0.35 loss:0.116 grdn:0.045 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.882 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:31:44 ot_train.py:894 step:7K smpl:15K ep:35 epch:0.35 loss:0.106 grdn:0.040 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.880 step_s:0.887 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:32:02 ot_train.py:894 step:7K smpl:15K ep:35 epch:0.35 loss:0.111 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.882 step_s:0.889 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:32:19 ot_train.py:894 step:7K smpl:15K ep:35 epch:0.35 loss:0.113 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:32:37 ot_train.py:894 step:7K smpl:15K ep:35 epch:0.35 loss:0.119 grdn:0.044 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:32:55 ot_train.py:894 step:8K smpl:15K ep:35 epch:0.35 loss:0.123 grdn:0.046 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.881 step_s:0.888 smp/s:2 mem_gb:30.52 video_mse:0.122 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:47:48 ot_train.py:928 step 7500: eval_loss=0.1166
+INFO 2026-12-01 23:48:05 ot_train.py:894 step:8K smpl:15K ep:35 epch:0.35 loss:0.100 grdn:0.034 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.877 smp/s:2 mem_gb:30.52 video_mse:0.100 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:48:23 ot_train.py:894 step:8K smpl:15K ep:35 epch:0.35 loss:0.109 grdn:0.045 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:48:40 ot_train.py:894 step:8K smpl:15K ep:35 epch:0.36 loss:0.117 grdn:0.062 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.880 step_s:0.887 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:48:58 ot_train.py:894 step:8K smpl:15K ep:35 epch:0.36 loss:0.101 grdn:0.049 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.101 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:49:15 ot_train.py:894 step:8K smpl:15K ep:35 epch:0.36 loss:0.116 grdn:0.044 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.867 step_s:0.874 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:49:33 ot_train.py:894 step:8K smpl:15K ep:35 epch:0.36 loss:0.118 grdn:0.045 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.860 step_s:0.867 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:49:50 ot_train.py:894 step:8K smpl:15K ep:36 epch:0.36 loss:0.125 grdn:0.032 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:50:08 ot_train.py:894 step:8K smpl:15K ep:36 epch:0.36 loss:0.103 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.859 step_s:0.866 smp/s:2 mem_gb:30.52 video_mse:0.103 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:50:25 ot_train.py:894 step:8K smpl:15K ep:36 epch:0.36 loss:0.136 grdn:0.032 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.136 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:50:43 ot_train.py:894 step:8K smpl:15K ep:36 epch:0.36 loss:0.131 grdn:0.039 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.882 step_s:0.889 smp/s:2 mem_gb:30.52 video_mse:0.131 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:51:01 ot_train.py:894 step:8K smpl:15K ep:36 epch:0.36 loss:0.106 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:51:18 ot_train.py:894 step:8K smpl:15K ep:36 epch:0.36 loss:0.108 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:51:36 ot_train.py:894 step:8K smpl:16K ep:36 epch:0.37 loss:0.113 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.864 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:51:53 ot_train.py:894 step:8K smpl:16K ep:36 epch:0.37 loss:0.101 grdn:0.037 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.100 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:52:11 ot_train.py:894 step:8K smpl:16K ep:36 epch:0.37 loss:0.113 grdn:0.037 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:52:28 ot_train.py:894 step:8K smpl:16K ep:36 epch:0.37 loss:0.114 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:52:46 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.37 loss:0.123 grdn:0.037 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.123 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:53:03 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.37 loss:0.114 grdn:0.070 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.877 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 23:53:21 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.37 loss:0.130 grdn:0.094 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.130 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 23:53:39 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.37 loss:0.106 grdn:0.109 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.875 step_s:0.882 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:53:56 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.37 loss:0.131 grdn:0.117 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.131 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:54:14 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.37 loss:0.101 grdn:0.105 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.880 step_s:0.888 smp/s:2 mem_gb:30.52 video_mse:0.101 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:54:31 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.37 loss:0.112 grdn:0.107 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-01 23:54:49 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.38 loss:0.113 grdn:0.066 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.865 step_s:0.872 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-01 23:55:06 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.38 loss:0.109 grdn:0.076 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.875 step_s:0.882 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 00:09:58 ot_train.py:928 step 8000: eval_loss=0.1166
+INFO 2026-12-02 00:09:58 ot_train.py:936 Checkpoint policy after step 8000
+INFO 2026-12-02 00:10:22 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.38 loss:0.108 grdn:0.076 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:10:40 ot_train.py:894 step:8K smpl:16K ep:37 epch:0.38 loss:0.111 grdn:0.085 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.866 step_s:0.873 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:10:57 ot_train.py:894 step:8K smpl:16K ep:38 epch:0.38 loss:0.121 grdn:0.058 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.872 step_s:0.879 smp/s:2 mem_gb:30.52 video_mse:0.121 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:11:15 ot_train.py:894 step:8K smpl:16K ep:38 epch:0.38 loss:0.115 grdn:0.094 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.867 step_s:0.874 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 00:11:32 ot_train.py:894 step:8K smpl:16K ep:38 epch:0.38 loss:0.116 grdn:0.111 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.864 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 00:11:50 ot_train.py:894 step:8K smpl:16K ep:38 epch:0.38 loss:0.112 grdn:0.147 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 00:12:07 ot_train.py:894 step:8K smpl:16K ep:38 epch:0.38 loss:0.115 grdn:0.095 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:12:25 ot_train.py:894 step:8K smpl:16K ep:38 epch:0.38 loss:0.106 grdn:0.080 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:12:42 ot_train.py:894 step:8K smpl:16K ep:38 epch:0.38 loss:0.123 grdn:0.047 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.864 step_s:0.872 smp/s:2 mem_gb:30.52 video_mse:0.123 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:13:00 ot_train.py:894 step:8K smpl:16K ep:38 epch:0.39 loss:0.146 grdn:0.086 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.863 step_s:0.870 smp/s:2 mem_gb:30.52 video_mse:0.145 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 00:13:17 ot_train.py:894 step:8K smpl:16K ep:38 epch:0.39 loss:0.115 grdn:0.085 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.878 step_s:0.886 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:13:35 ot_train.py:894 step:8K smpl:16K ep:38 epch:0.39 loss:0.120 grdn:0.071 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.120 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:13:53 ot_train.py:894 step:8K smpl:17K ep:38 epch:0.39 loss:0.116 grdn:0.056 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.888 step_s:0.897 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:14:15 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.39 loss:0.111 grdn:0.048 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:1.074 step_s:1.083 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:14:32 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.39 loss:0.112 grdn:0.034 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.861 step_s:0.869 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:14:50 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.39 loss:0.105 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.877 smp/s:2 mem_gb:30.52 video_mse:0.105 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:15:07 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.39 loss:0.122 grdn:0.064 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.121 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:15:25 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.39 loss:0.119 grdn:0.060 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.882 smp/s:2 mem_gb:30.52 video_mse:0.119 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:15:43 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.39 loss:0.102 grdn:0.040 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.102 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:16:00 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.40 loss:0.116 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:16:18 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.40 loss:0.115 grdn:0.051 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.872 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:16:35 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.40 loss:0.113 grdn:0.076 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.865 step_s:0.873 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:16:53 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.40 loss:0.118 grdn:0.046 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:17:11 ot_train.py:894 step:8K smpl:17K ep:39 epch:0.40 loss:0.104 grdn:0.073 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.880 step_s:0.887 smp/s:2 mem_gb:30.52 video_mse:0.104 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:17:28 ot_train.py:894 step:8K smpl:17K ep:40 epch:0.40 loss:0.102 grdn:0.065 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.875 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.102 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:32:16 ot_train.py:928 step 8500: eval_loss=0.1159
+INFO 2026-12-02 00:32:34 ot_train.py:894 step:9K smpl:17K ep:40 epch:0.40 loss:0.107 grdn:0.049 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.864 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:32:52 ot_train.py:894 step:9K smpl:17K ep:40 epch:0.40 loss:0.101 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.879 step_s:0.887 smp/s:2 mem_gb:30.52 video_mse:0.101 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:33:09 ot_train.py:894 step:9K smpl:17K ep:40 epch:0.40 loss:0.115 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.866 step_s:0.873 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:33:26 ot_train.py:894 step:9K smpl:17K ep:40 epch:0.40 loss:0.120 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.863 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.120 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:33:44 ot_train.py:894 step:9K smpl:17K ep:40 epch:0.40 loss:0.117 grdn:0.035 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:34:01 ot_train.py:894 step:9K smpl:17K ep:40 epch:0.41 loss:0.099 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.864 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.099 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:34:19 ot_train.py:894 step:9K smpl:17K ep:40 epch:0.41 loss:0.116 grdn:0.070 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.879 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 00:34:37 ot_train.py:894 step:9K smpl:17K ep:40 epch:0.41 loss:0.108 grdn:0.079 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.885 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:34:54 ot_train.py:894 step:9K smpl:17K ep:40 epch:0.41 loss:0.103 grdn:0.078 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.102 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:35:12 ot_train.py:894 step:9K smpl:17K ep:41 epch:0.41 loss:0.116 grdn:0.061 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.865 step_s:0.872 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:35:29 ot_train.py:894 step:9K smpl:17K ep:41 epch:0.41 loss:0.118 grdn:0.059 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.872 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:35:47 ot_train.py:894 step:9K smpl:17K ep:41 epch:0.41 loss:0.111 grdn:0.053 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.867 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:36:04 ot_train.py:894 step:9K smpl:18K ep:41 epch:0.41 loss:0.102 grdn:0.038 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.865 step_s:0.872 smp/s:2 mem_gb:30.52 video_mse:0.101 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:36:22 ot_train.py:894 step:9K smpl:18K ep:41 epch:0.41 loss:0.116 grdn:0.055 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.866 step_s:0.873 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:36:39 ot_train.py:894 step:9K smpl:18K ep:41 epch:0.41 loss:0.113 grdn:0.063 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.881 step_s:0.888 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:36:57 ot_train.py:894 step:9K smpl:18K ep:41 epch:0.41 loss:0.118 grdn:0.057 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.118 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:37:14 ot_train.py:894 step:9K smpl:18K ep:41 epch:0.42 loss:0.117 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:37:32 ot_train.py:894 step:9K smpl:18K ep:41 epch:0.42 loss:0.101 grdn:0.038 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.884 step_s:0.892 smp/s:2 mem_gb:30.52 video_mse:0.100 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:37:50 ot_train.py:894 step:9K smpl:18K ep:41 epch:0.42 loss:0.107 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.864 step_s:0.871 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:38:07 ot_train.py:894 step:9K smpl:18K ep:41 epch:0.42 loss:0.125 grdn:0.034 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.865 step_s:0.872 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:38:25 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.42 loss:0.114 grdn:0.037 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:38:42 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.42 loss:0.113 grdn:0.088 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.879 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 00:39:00 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.42 loss:0.113 grdn:0.100 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.860 step_s:0.867 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:39:17 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.42 loss:0.117 grdn:0.133 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.878 step_s:0.886 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 00:39:35 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.42 loss:0.109 grdn:0.092 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.878 step_s:0.886 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:54:27 ot_train.py:928 step 9000: eval_loss=0.1144
+INFO 2026-12-02 00:54:45 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.42 loss:0.115 grdn:0.098 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.890 step_s:0.897 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 00:55:03 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.43 loss:0.110 grdn:0.050 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.893 step_s:0.901 smp/s:2 mem_gb:30.52 video_mse:0.110 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:55:21 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.43 loss:0.114 grdn:0.067 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.886 step_s:0.894 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 00:55:39 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.43 loss:0.103 grdn:0.069 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.102 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:55:56 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.43 loss:0.114 grdn:0.059 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.878 step_s:0.886 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:56:14 ot_train.py:894 step:9K smpl:18K ep:42 epch:0.43 loss:0.108 grdn:0.063 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.875 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:56:31 ot_train.py:894 step:9K smpl:18K ep:43 epch:0.43 loss:0.107 grdn:0.043 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.885 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:56:49 ot_train.py:894 step:9K smpl:18K ep:43 epch:0.43 loss:0.108 grdn:0.040 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.881 step_s:0.888 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:57:07 ot_train.py:894 step:9K smpl:18K ep:43 epch:0.43 loss:0.109 grdn:0.063 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.883 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:57:25 ot_train.py:894 step:9K smpl:18K ep:43 epch:0.43 loss:0.110 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.110 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:57:43 ot_train.py:894 step:9K smpl:18K ep:43 epch:0.43 loss:0.108 grdn:0.037 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.892 step_s:0.899 smp/s:2 mem_gb:30.52 video_mse:0.108 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:58:00 ot_train.py:894 step:9K smpl:18K ep:43 epch:0.43 loss:0.118 grdn:0.030 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.865 step_s:0.873 smp/s:2 mem_gb:30.52 video_mse:0.117 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:58:17 ot_train.py:894 step:9K smpl:19K ep:43 epch:0.44 loss:0.103 grdn:0.032 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.859 step_s:0.867 smp/s:2 mem_gb:30.52 video_mse:0.103 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:58:35 ot_train.py:894 step:9K smpl:19K ep:43 epch:0.44 loss:0.116 grdn:0.037 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:58:52 ot_train.py:894 step:9K smpl:19K ep:43 epch:0.44 loss:0.101 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.857 step_s:0.864 smp/s:2 mem_gb:30.52 video_mse:0.101 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:59:10 ot_train.py:894 step:9K smpl:19K ep:43 epch:0.44 loss:0.100 grdn:0.035 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.860 step_s:0.867 smp/s:2 mem_gb:30.52 video_mse:0.100 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:59:27 ot_train.py:894 step:9K smpl:19K ep:43 epch:0.44 loss:0.111 grdn:0.036 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.859 step_s:0.866 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 00:59:44 ot_train.py:894 step:9K smpl:19K ep:44 epch:0.44 loss:0.094 grdn:0.028 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.846 step_s:0.853 smp/s:2 mem_gb:30.52 video_mse:0.094 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:00:02 ot_train.py:894 step:9K smpl:19K ep:44 epch:0.44 loss:0.104 grdn:0.031 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.104 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:00:19 ot_train.py:894 step:9K smpl:19K ep:44 epch:0.44 loss:0.116 grdn:0.034 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.873 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:00:37 ot_train.py:894 step:9K smpl:19K ep:44 epch:0.44 loss:0.113 grdn:0.079 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.890 step_s:0.898 smp/s:2 mem_gb:30.52 video_mse:0.113 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 01:00:55 ot_train.py:894 step:9K smpl:19K ep:44 epch:0.44 loss:0.105 grdn:0.053 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.105 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:01:12 ot_train.py:894 step:9K smpl:19K ep:44 epch:0.44 loss:0.111 grdn:0.044 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.854 step_s:0.860 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:01:29 ot_train.py:894 step:9K smpl:19K ep:44 epch:0.45 loss:0.109 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.866 step_s:0.873 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:01:47 ot_train.py:894 step:10K smpl:19K ep:44 epch:0.45 loss:0.135 grdn:0.072 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.872 step_s:0.880 smp/s:2 mem_gb:30.52 video_mse:0.135 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:16:42 ot_train.py:928 step 9500: eval_loss=0.1148
+INFO 2026-12-02 01:17:00 ot_train.py:894 step:10K smpl:19K ep:44 epch:0.45 loss:0.107 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.892 step_s:0.900 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:17:18 ot_train.py:894 step:10K smpl:19K ep:44 epch:0.45 loss:0.111 grdn:0.045 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.885 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:17:37 ot_train.py:894 step:10K smpl:19K ep:45 epch:0.45 loss:0.107 grdn:0.032 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.933 step_s:0.940 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:17:55 ot_train.py:894 step:10K smpl:19K ep:45 epch:0.45 loss:0.111 grdn:0.054 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.882 step_s:0.889 smp/s:2 mem_gb:30.52 video_mse:0.111 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:18:13 ot_train.py:894 step:10K smpl:19K ep:45 epch:0.45 loss:0.114 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.889 step_s:0.896 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:18:34 ot_train.py:894 step:10K smpl:19K ep:45 epch:0.45 loss:0.100 grdn:0.034 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:1.036 step_s:1.044 smp/s:2 mem_gb:30.52 video_mse:0.100 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:18:51 ot_train.py:894 step:10K smpl:19K ep:45 epch:0.45 loss:0.105 grdn:0.030 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.869 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.105 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:19:09 ot_train.py:894 step:10K smpl:19K ep:45 epch:0.45 loss:0.104 grdn:0.049 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.879 step_s:0.887 smp/s:2 mem_gb:30.52 video_mse:0.104 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 01:19:28 ot_train.py:894 step:10K smpl:19K ep:45 epch:0.46 loss:0.109 grdn:0.047 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.929 step_s:0.937 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:19:45 ot_train.py:894 step:10K smpl:19K ep:45 epch:0.46 loss:0.106 grdn:0.058 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.882 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:20:03 ot_train.py:894 step:10K smpl:19K ep:45 epch:0.46 loss:0.108 grdn:0.039 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.877 step_s:0.885 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:20:21 ot_train.py:894 step:10K smpl:19K ep:45 epch:0.46 loss:0.112 grdn:0.046 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.889 step_s:0.896 smp/s:2 mem_gb:30.52 video_mse:0.112 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:20:38 ot_train.py:894 step:10K smpl:20K ep:45 epch:0.46 loss:0.115 grdn:0.041 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.115 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:20:56 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.46 loss:0.115 grdn:0.051 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:21:14 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.46 loss:0.128 grdn:0.042 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.878 step_s:0.886 smp/s:2 mem_gb:30.52 video_mse:0.128 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:21:31 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.46 loss:0.115 grdn:0.076 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.875 step_s:0.882 smp/s:2 mem_gb:30.52 video_mse:0.114 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 01:21:49 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.46 loss:0.103 grdn:0.072 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.103 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 01:22:06 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.46 loss:0.109 grdn:0.085 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.876 step_s:0.884 smp/s:2 mem_gb:30.52 video_mse:0.109 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:22:24 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.46 loss:0.116 grdn:0.139 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.868 step_s:0.876 smp/s:2 mem_gb:30.52 video_mse:0.116 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 01:22:42 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.47 loss:0.106 grdn:0.113 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.870 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.001 n_valid_windows:2.000
+INFO 2026-12-02 01:23:00 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.47 loss:0.103 grdn:0.101 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.890 step_s:0.898 smp/s:2 mem_gb:30.52 video_mse:0.102 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:23:17 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.47 loss:0.107 grdn:0.072 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.881 step_s:0.889 smp/s:2 mem_gb:30.52 video_mse:0.107 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:23:35 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.47 loss:0.126 grdn:0.075 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.871 step_s:0.878 smp/s:2 mem_gb:30.52 video_mse:0.125 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:23:53 ot_train.py:894 step:10K smpl:20K ep:46 epch:0.47 loss:0.103 grdn:0.085 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.887 step_s:0.895 smp/s:2 mem_gb:30.52 video_mse:0.102 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:24:10 ot_train.py:894 step:10K smpl:20K ep:47 epch:0.47 loss:0.106 grdn:0.071 lr:1.0e-04 data_s:0.004 prep_s:0.002 updt_s:0.874 step_s:0.881 smp/s:2 mem_gb:30.52 video_mse:0.106 action_mse:0.000 n_valid_windows:2.000
+INFO 2026-12-02 01:39:04 ot_train.py:928 step 10000: eval_loss=0.1147
+INFO 2026-12-02 01:39:04 ot_train.py:936 Checkpoint policy after step 10000
+INFO 2026-12-02 01:39:10 t_train.py:1026 End of training

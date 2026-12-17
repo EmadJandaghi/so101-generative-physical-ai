@@ -1,0 +1,447 @@
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+INFO 2026-11-30 18:26:30 ot_train.py:565 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
+                 'compile': {'backend': 'inductor',
+                             'enabled': False,
+                             'mode': None,
+                             'regional': True},
+                 'ddp': {'find_unused_parameters': True,
+                         'gradient_as_bucket_view': False,
+                         'static_graph': False},
+                 'fsdp': {'cpu_offload': False,
+                          'ignored_modules': None,
+                          'min_num_params': None,
+                          'mixed_precision_policy': {'cast_forward_inputs': True,
+                                                     'output_dtype': None,
+                                                     'param_dtype': None,
+                                                     'reduce_dtype': None},
+                          'reshard_after_forward': True,
+                          'wrap_modules': None},
+                 'grad_scaler': {'backoff_factor': 0.5,
+                                 'growth_factor': 2.0,
+                                 'growth_interval': 2000,
+                                 'init_scale': 65536.0},
+                 'gradient_accumulation': {'steps': 1,
+                                           'sync_each_batch': False},
+                 'init_process_group': {'backend': 'nccl',
+                                        'init_method': None,
+                                        'timeout': None},
+                 'mixed_precision': 'no'},
+ 'batch_size': 1,
+ 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataloader_multiprocessing_context': 'spawn',
+ 'dataset': {'depth_output_unit': 'mm',
+             'episodes': None,
+             'eval_split': 0.1,
+             'exclude_episodes': None,
+             'image_transforms': {'backend': 'dataloader',
+                                  'enable': False,
+                                  'gpu_chunk_size': 32,
+                                  'gpu_compile': True,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'Emadodin/so101_pickplace_manual_extra_v1',
+             'repo_type': 'dataset',
+             'return_uint8': False,
+             'revision': None,
+             'root': None,
+             'storage_options': None,
+             'streaming': False,
+             'streaming_byte_budget_gb': 8.0,
+             'streaming_decode_threads': 2,
+             'streaming_decoded_queue_size': 8,
+             'streaming_episode_pool_size': None,
+             'streaming_native_http_connections': None,
+             'streaming_native_http_subranges': 1,
+             'streaming_prefetch_episodes': 8,
+             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
+             'streaming_sidecar_lock_timeout_s': 1800,
+             'use_imagenet_stats': True,
+             'video_backend': 'pyav',
+             'video_decoder_cache_size': None},
+ 'ema': None,
+ 'env': None,
+ 'env_eval_freq': 20000,
+ 'eval': {'batch_size': 44,
+          'max_episode_steps': None,
+          'n_episodes': 50,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'eval_steps': 500,
+ 'job': {'detach': False,
+         'image': 'huggingface/lerobot-gpu:latest',
+         'tags': [],
+         'target': None,
+         'timeout': '2d'},
+ 'job_name': 'xvla',
+ 'log_freq': 100,
+ 'max_eval_samples': 0,
+ 'num_workers': 2,
+ 'optimizer': {'betas': [0.9, 0.95],
+               'eps': 1e-08,
+               'grad_clip_norm': 10.0,
+               'lr': 0.0001,
+               'soft_prompt_lr_scale': 1.0,
+               'soft_prompt_warmup_lr_scale': None,
+               'type': 'xvla-adamw',
+               'weight_decay': 0.0001},
+ 'output_dir': '/work/pi_pstegagno_uri_edu/so101_xvla/outputs/full',
+ 'parallelism': {'cfg_parallel': 1,
+                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
+                 'dp_replicate': 1,
+                 'dp_shard': 1},
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'action_mode': 'auto',
+            'chunk_size': 30,
+            'depth': 24,
+            'device': 'cuda',
+            'dim_time': 32,
+            'domain_feature_key': None,
+            'dtype': 'bfloat16',
+            'empty_cameras': 0,
+            'florence_config': {'bos_token_id': 0,
+                                'eos_token_id': 2,
+                                'ignore_index': -100,
+                                'is_encoder_decoder': True,
+                                'model_type': 'florence2',
+                                'pad_token_id': 1,
+                                'projection_dim': 1024,
+                                'text_config': {'activation_dropout': 0.1,
+                                                'activation_function': 'gelu',
+                                                'add_bias_logits': False,
+                                                'add_final_layer_norm': False,
+                                                'attention_dropout': 0.1,
+                                                'bos_token_id': 0,
+                                                'classif_dropout': 0.1,
+                                                'classifier_dropout': 0.0,
+                                                'd_model': 1024,
+                                                'decoder_attention_heads': 16,
+                                                'decoder_ffn_dim': 4096,
+                                                'decoder_layerdrop': 0.0,
+                                                'decoder_layers': 12,
+                                                'decoder_start_token_id': 2,
+                                                'dropout': 0.1,
+                                                'early_stopping': True,
+                                                'encoder_attention_heads': 16,
+                                                'encoder_ffn_dim': 4096,
+                                                'encoder_layerdrop': 0.0,
+                                                'encoder_layers': 12,
+                                                'eos_token_id': 2,
+                                                'forced_bos_token_id': 0,
+                                                'forced_eos_token_id': 2,
+                                                'gradient_checkpointing': False,
+                                                'init_std': 0.02,
+                                                'is_encoder_decoder': True,
+                                                'label2id': {'LABEL_0': 0,
+                                                             'LABEL_1': 1,
+                                                             'LABEL_2': 2},
+                                                'max_position_embeddings': 4096,
+                                                'no_repeat_ngram_size': 3,
+                                                'normalize_before': False,
+                                                'num_beams': 3,
+                                                'num_hidden_layers': 12,
+                                                'pad_token_id': 1,
+                                                'scale_embedding': False,
+                                                'vocab_size': 51289},
+                                'torch_dtype': 'float32',
+                                'vision_config': {'depths': [1, 1, 9, 1],
+                                                  'dim_embed': [256,
+                                                                512,
+                                                                1024,
+                                                                2048],
+                                                  'drop_path_rate': 0.1,
+                                                  'enable_checkpoint': False,
+                                                  'image_feature_source': ['spatial_avg_pool',
+                                                                           'temporal_avg_pool'],
+                                                  'image_pos_embed': {'max_pos_embeddings': 50,
+                                                                      'type': 'learned_abs_2d'},
+                                                  'model_type': 'davit',
+                                                  'num_groups': [8, 16, 32, 64],
+                                                  'num_heads': [8, 16, 32, 64],
+                                                  'patch_padding': [3, 1, 1, 1],
+                                                  'patch_prenorm': [False,
+                                                                    True,
+                                                                    True,
+                                                                    True],
+                                                  'patch_size': [7, 3, 3, 3],
+                                                  'patch_stride': [4, 2, 2, 2],
+                                                  'projection_dim': 1024,
+                                                  'visual_temporal_embedding': {'max_temporal_embeddings': 100,
+                                                                                'type': 'COSINE'},
+                                                  'window_size': 12},
+                                'vocab_size': 51289},
+            'freeze_language_encoder': False,
+            'freeze_vision_encoder': False,
+            'hidden_size': 1024,
+            'input_features': {'observation.images.image': {'shape': [3,
+                                                                      256,
+                                                                      256],
+                                                            'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.image2': {'shape': [3,
+                                                                       256,
+                                                                       256],
+                                                             'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.image3': {'shape': [3,
+                                                                       224,
+                                                                       224],
+                                                             'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [8],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'len_soft_prompts': 32,
+            'license': None,
+            'max_action_dim': 20,
+            'max_len_seq': 512,
+            'max_state_dim': 20,
+            'mlp_ratio': 4.0,
+            'n_action_steps': 30,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.IDENTITY: 'IDENTITY'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_denoising_steps': 10,
+            'num_domains': 30,
+            'num_heads': 16,
+            'num_image_views': 3,
+            'optimizer_betas': [0.9, 0.95],
+            'optimizer_eps': 1e-08,
+            'optimizer_grad_clip_norm': 10.0,
+            'optimizer_lr': 0.0001,
+            'optimizer_soft_prompt_lr_scale': 1.0,
+            'optimizer_soft_prompt_warmup_lr_scale': None,
+            'optimizer_weight_decay': 0.0001,
+            'output_features': {'action': {'shape': [20],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pad_language_to': 'max_length',
+            'pretrained_path': 'lerobot/xvla-base',
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': False,
+            'repo_id': None,
+            'resize_imgs_with_padding': [224, 224],
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 30000,
+            'scheduler_warmup_steps': 1000,
+            'tags': None,
+            'tokenizer_max_length': 1024,
+            'tokenizer_name': 'facebook/bart-large',
+            'tokenizer_padding_side': 'right',
+            'train_policy_transformer': True,
+            'train_soft_prompts': True,
+            'trust_remote_code': False,
+            'type': 'xvla',
+            'use_amp': False,
+            'use_hetero_proj': False,
+            'use_peft': False,
+            'use_proprio': True},
+ 'prefetch_factor': 4,
+ 'rename_map': {'observation.images.top': 'observation.images.image',
+                'observation.images.wrist': 'observation.images.image2'},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_checkpoint_to_hub': False,
+ 'save_freq': 2000,
+ 'scheduler': {'decay_lr': 2.5e-06,
+               'num_decay_steps': 30000,
+               'num_warmup_steps': 1000,
+               'peak_lr': 0.0001,
+               'type': 'cosine_decay_with_warmup'},
+ 'seed': 1000,
+ 'steps': 10000,
+ 'tf32': True,
+ 'tolerance_s': 0.0001,
+ 'trackio': {'capture_console': True,
+             'disable_artifact': True,
+             'enable': False,
+             'private': None,
+             'project': 'lerobot',
+             'resume': None,
+             'run_name': None,
+             'space_id': None},
+ 'use_policy_training_preset': True}
+INFO 2026-11-30 18:26:30 ot_train.py:572 Logs will be saved locally.
+INFO 2026-11-30 18:26:30 ot_train.py:589 Creating dataset
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 70.45it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 593.36it/s]
+INFO 2026-11-30 18:26:32 /factory.py:262 Train/eval split: 99 train, 12 eval (eval_split=0.1, 1 tasks)
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 354.44it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 535.14it/s]
+INFO 2026-11-30 18:26:33 ot_train.py:628 Creating policy
+INFO 2026-11-30 18:26:56 ing_xvla.py:528 Loading checkpoint from /home/emadjandaghi_uri_edu/.cache/huggingface/hub/models--lerobot--xvla-base/snapshots/cdb7964e4fe842935d671bfab5a5ebe00a96648c/model.safetensors
+INFO 2026-11-30 18:26:58 ing_xvla.py:534 Detected XVLA checkpoint with the old vendored Florence-2 layout; remapping keys to the native transformers layout.
+INFO 2026-11-30 18:27:09 ing_xvla.py:549 Loaded XVLA checkpoint
+INFO 2026-11-30 18:27:12 ot_train.py:723 Creating optimizer and scheduler
+INFO 2026-11-30 18:27:12 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (10000) < num_decay_steps (30000). Scaling warmup: 1000 → 333, decay: 30000 → 10000 (scale factor: 0.333)
+INFO 2026-11-30 18:27:12 ot_train.py:784 Output dir: /work/pi_pstegagno_uri_edu/so101_xvla/outputs/full
+INFO 2026-11-30 18:27:12 ot_train.py:791 cfg.steps=10000 (10K)
+INFO 2026-11-30 18:27:12 ot_train.py:792 dataset.num_frames=70872 (71K)
+INFO 2026-11-30 18:27:12 ot_train.py:793 dataset.num_episodes=99
+INFO 2026-11-30 18:27:12 ot_train.py:794 Effective batch size: 1 x 1 dp workers x 1 grad accum = 1 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-11-30 18:27:12 ot_train.py:799 num_learnable_params=879482456 (879M)
+INFO 2026-11-30 18:27:12 ot_train.py:800 num_total_params=879482456 (879M)
+INFO 2026-11-30 18:27:12 ot_train.py:848 Start offline training on a fixed dataset, with effective batch size: 1
+INFO 2026-11-30 18:29:40 ot_train.py:894 step:100 smpl:100 ep:0 epch:0.00 loss:1.030 grdn:19.234 lr:1.5e-06 data_s:1.283 prep_s:0.001 updt_s:0.191 step_s:1.475 smp/s:1 mem_gb:7.66 joints_loss:1.030
+INFO 2026-11-30 18:29:48 ot_train.py:894 step:200 smpl:200 ep:0 epch:0.00 loss:0.877 grdn:25.281 lr:4.5e-06 data_s:0.000 prep_s:0.001 updt_s:0.080 step_s:0.082 smp/s:12 mem_gb:7.66 joints_loss:0.877
+INFO 2026-11-30 18:29:56 ot_train.py:894 step:300 smpl:300 ep:0 epch:0.00 loss:0.565 grdn:38.910 lr:7.5e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.66 joints_loss:0.565
+INFO 2026-11-30 18:30:04 ot_train.py:894 step:400 smpl:400 ep:1 epch:0.01 loss:0.446 grdn:18.551 lr:9.8e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.66 joints_loss:0.446
+INFO 2026-11-30 18:30:12 ot_train.py:894 step:500 smpl:500 ep:1 epch:0.01 loss:0.326 grdn:14.087 lr:1.0e-05 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.66 joints_loss:0.326
+INFO 2026-11-30 18:35:14 ot_train.py:928 step 500: eval_loss=0.2899
+INFO 2026-11-30 18:35:22 ot_train.py:894 step:600 smpl:600 ep:1 epch:0.01 loss:0.253 grdn:13.400 lr:9.9e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.253
+INFO 2026-11-30 18:35:30 ot_train.py:894 step:700 smpl:700 ep:1 epch:0.01 loss:0.239 grdn:11.028 lr:9.9e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.239
+INFO 2026-11-30 18:35:38 ot_train.py:894 step:800 smpl:800 ep:1 epch:0.01 loss:0.184 grdn:8.748 lr:9.9e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.184
+INFO 2026-11-30 18:35:46 ot_train.py:894 step:900 smpl:900 ep:1 epch:0.01 loss:0.152 grdn:8.395 lr:9.8e-06 data_s:0.000 prep_s:0.001 updt_s:0.075 step_s:0.077 smp/s:13 mem_gb:7.67 joints_loss:0.152
+INFO 2026-11-30 18:35:54 ot_train.py:894 step:1K smpl:1K ep:1 epch:0.01 loss:0.156 grdn:7.748 lr:9.8e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.156
+INFO 2026-11-30 18:38:08 ot_train.py:928 step 1000: eval_loss=0.2083
+INFO 2026-11-30 18:38:16 ot_train.py:894 step:1K smpl:1K ep:2 epch:0.02 loss:0.135 grdn:6.960 lr:9.7e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.135
+INFO 2026-11-30 18:38:23 ot_train.py:894 step:1K smpl:1K ep:2 epch:0.02 loss:0.138 grdn:7.110 lr:9.7e-06 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.138
+INFO 2026-11-30 18:38:31 ot_train.py:894 step:1K smpl:1K ep:2 epch:0.02 loss:0.112 grdn:6.255 lr:9.6e-06 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.112
+INFO 2026-11-30 18:38:39 ot_train.py:894 step:1K smpl:1K ep:2 epch:0.02 loss:0.126 grdn:7.206 lr:9.6e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.126
+INFO 2026-11-30 18:38:47 ot_train.py:894 step:2K smpl:2K ep:2 epch:0.02 loss:0.127 grdn:6.971 lr:9.5e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.67 joints_loss:0.127
+INFO 2026-11-30 18:41:00 ot_train.py:928 step 1500: eval_loss=0.1251
+INFO 2026-11-30 18:41:08 ot_train.py:894 step:2K smpl:2K ep:2 epch:0.02 loss:0.123 grdn:6.783 lr:9.4e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.123
+INFO 2026-11-30 18:41:16 ot_train.py:894 step:2K smpl:2K ep:2 epch:0.02 loss:0.125 grdn:6.544 lr:9.4e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.125
+INFO 2026-11-30 18:41:24 ot_train.py:894 step:2K smpl:2K ep:3 epch:0.03 loss:0.105 grdn:5.969 lr:9.3e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.105
+INFO 2026-11-30 18:41:32 ot_train.py:894 step:2K smpl:2K ep:3 epch:0.03 loss:0.093 grdn:5.537 lr:9.2e-06 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.093
+INFO 2026-11-30 18:41:40 ot_train.py:894 step:2K smpl:2K ep:3 epch:0.03 loss:0.103 grdn:6.075 lr:9.1e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.103
+INFO 2026-11-30 18:43:53 ot_train.py:928 step 2000: eval_loss=0.1141
+INFO 2026-11-30 18:43:53 ot_train.py:936 Checkpoint policy after step 2000
+INFO 2026-11-30 18:44:03 n/_torch.py:299 Model weights successfully saved to /work/pi_pstegagno_uri_edu/so101_xvla/outputs/full/checkpoints/002000/pretrained_model!
+INFO 2026-11-30 18:44:28 ot_train.py:894 step:2K smpl:2K ep:3 epch:0.03 loss:0.108 grdn:6.155 lr:9.0e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.108
+INFO 2026-11-30 18:44:36 ot_train.py:894 step:2K smpl:2K ep:3 epch:0.03 loss:0.111 grdn:6.266 lr:8.9e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.111
+INFO 2026-11-30 18:44:44 ot_train.py:894 step:2K smpl:2K ep:3 epch:0.03 loss:0.097 grdn:5.778 lr:8.8e-06 data_s:0.000 prep_s:0.001 updt_s:0.075 step_s:0.077 smp/s:13 mem_gb:7.67 joints_loss:0.097
+INFO 2026-11-30 18:44:52 ot_train.py:894 step:2K smpl:2K ep:3 epch:0.03 loss:0.100 grdn:5.930 lr:8.7e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.67 joints_loss:0.100
+INFO 2026-11-30 18:44:59 ot_train.py:894 step:2K smpl:2K ep:3 epch:0.04 loss:0.086 grdn:5.301 lr:8.6e-06 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.086
+INFO 2026-11-30 18:47:13 ot_train.py:928 step 2500: eval_loss=0.1156
+INFO 2026-11-30 18:47:21 ot_train.py:894 step:3K smpl:3K ep:4 epch:0.04 loss:0.083 grdn:5.130 lr:8.5e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.083
+INFO 2026-11-30 18:47:28 ot_train.py:894 step:3K smpl:3K ep:4 epch:0.04 loss:0.094 grdn:5.330 lr:8.4e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.094
+INFO 2026-11-30 18:47:37 ot_train.py:894 step:3K smpl:3K ep:4 epch:0.04 loss:0.081 grdn:5.147 lr:8.3e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.67 joints_loss:0.081
+INFO 2026-11-30 18:47:45 ot_train.py:894 step:3K smpl:3K ep:4 epch:0.04 loss:0.090 grdn:5.542 lr:8.2e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.090
+INFO 2026-11-30 18:47:53 ot_train.py:894 step:3K smpl:3K ep:4 epch:0.04 loss:0.075 grdn:4.718 lr:8.1e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.075
+INFO 2026-11-30 18:50:05 ot_train.py:928 step 3000: eval_loss=0.1064
+INFO 2026-11-30 18:50:13 ot_train.py:894 step:3K smpl:3K ep:4 epch:0.04 loss:0.083 grdn:5.798 lr:7.9e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.083
+INFO 2026-11-30 18:50:21 ot_train.py:894 step:3K smpl:3K ep:4 epch:0.05 loss:0.071 grdn:4.347 lr:7.8e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.071
+INFO 2026-11-30 18:50:29 ot_train.py:894 step:3K smpl:3K ep:5 epch:0.05 loss:0.076 grdn:5.423 lr:7.7e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.67 joints_loss:0.076
+INFO 2026-11-30 18:50:37 ot_train.py:894 step:3K smpl:3K ep:5 epch:0.05 loss:0.076 grdn:5.564 lr:7.5e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.076
+INFO 2026-11-30 18:50:45 ot_train.py:894 step:4K smpl:4K ep:5 epch:0.05 loss:0.067 grdn:4.594 lr:7.4e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.067
+INFO 2026-11-30 18:52:58 ot_train.py:928 step 3500: eval_loss=0.1025
+INFO 2026-11-30 18:53:06 ot_train.py:894 step:4K smpl:4K ep:5 epch:0.05 loss:0.060 grdn:4.716 lr:7.3e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.060
+INFO 2026-11-30 18:53:14 ot_train.py:894 step:4K smpl:4K ep:5 epch:0.05 loss:0.060 grdn:4.244 lr:7.1e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.060
+INFO 2026-11-30 18:53:22 ot_train.py:894 step:4K smpl:4K ep:5 epch:0.05 loss:0.087 grdn:5.681 lr:7.0e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.087
+INFO 2026-11-30 18:53:30 ot_train.py:894 step:4K smpl:4K ep:5 epch:0.06 loss:0.064 grdn:4.795 lr:6.8e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.064
+INFO 2026-11-30 18:53:38 ot_train.py:894 step:4K smpl:4K ep:6 epch:0.06 loss:0.067 grdn:4.799 lr:6.7e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.067
+INFO 2026-11-30 18:55:50 ot_train.py:928 step 4000: eval_loss=0.1063
+INFO 2026-11-30 18:55:50 ot_train.py:936 Checkpoint policy after step 4000
+INFO 2026-11-30 18:55:59 n/_torch.py:299 Model weights successfully saved to /work/pi_pstegagno_uri_edu/so101_xvla/outputs/full/checkpoints/004000/pretrained_model!
+INFO 2026-11-30 18:56:26 ot_train.py:894 step:4K smpl:4K ep:6 epch:0.06 loss:0.063 grdn:4.503 lr:6.6e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.063
+INFO 2026-11-30 18:56:34 ot_train.py:894 step:4K smpl:4K ep:6 epch:0.06 loss:0.054 grdn:4.258 lr:6.4e-06 data_s:0.000 prep_s:0.001 updt_s:0.080 step_s:0.082 smp/s:12 mem_gb:7.67 joints_loss:0.054
+INFO 2026-11-30 18:56:42 ot_train.py:894 step:4K smpl:4K ep:6 epch:0.06 loss:0.071 grdn:4.651 lr:6.3e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.071
+INFO 2026-11-30 18:56:50 ot_train.py:894 step:4K smpl:4K ep:6 epch:0.06 loss:0.066 grdn:4.984 lr:6.1e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.066
+INFO 2026-11-30 18:56:58 ot_train.py:894 step:4K smpl:4K ep:6 epch:0.06 loss:0.051 grdn:4.076 lr:6.0e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.051
+INFO 2026-11-30 18:59:10 ot_train.py:928 step 4500: eval_loss=0.0696
+INFO 2026-11-30 18:59:18 ot_train.py:894 step:5K smpl:5K ep:6 epch:0.06 loss:0.062 grdn:4.417 lr:5.8e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.062
+INFO 2026-11-30 18:59:26 ot_train.py:894 step:5K smpl:5K ep:7 epch:0.07 loss:0.051 grdn:4.011 lr:5.7e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.051
+INFO 2026-11-30 18:59:34 ot_train.py:894 step:5K smpl:5K ep:7 epch:0.07 loss:0.065 grdn:4.356 lr:5.5e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.065
+INFO 2026-11-30 18:59:42 ot_train.py:894 step:5K smpl:5K ep:7 epch:0.07 loss:0.066 grdn:4.626 lr:5.4e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.67 joints_loss:0.066
+INFO 2026-11-30 18:59:50 ot_train.py:894 step:5K smpl:5K ep:7 epch:0.07 loss:0.048 grdn:3.844 lr:5.2e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.048
+INFO 2026-11-30 19:02:02 ot_train.py:928 step 5000: eval_loss=0.0675
+INFO 2026-11-30 19:02:10 ot_train.py:894 step:5K smpl:5K ep:7 epch:0.07 loss:0.051 grdn:3.984 lr:5.0e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.051
+INFO 2026-11-30 19:02:18 ot_train.py:894 step:5K smpl:5K ep:7 epch:0.07 loss:0.048 grdn:4.109 lr:4.9e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.048
+INFO 2026-11-30 19:02:26 ot_train.py:894 step:5K smpl:5K ep:7 epch:0.07 loss:0.052 grdn:4.104 lr:4.7e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.67 joints_loss:0.052
+INFO 2026-11-30 19:02:34 ot_train.py:894 step:5K smpl:5K ep:8 epch:0.08 loss:0.041 grdn:3.380 lr:4.6e-06 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.041
+INFO 2026-11-30 19:02:42 ot_train.py:894 step:6K smpl:6K ep:8 epch:0.08 loss:0.063 grdn:4.865 lr:4.4e-06 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.063
+INFO 2026-11-30 19:04:54 ot_train.py:928 step 5500: eval_loss=0.0686
+INFO 2026-11-30 19:05:02 ot_train.py:894 step:6K smpl:6K ep:8 epch:0.08 loss:0.035 grdn:3.306 lr:4.3e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.035
+INFO 2026-11-30 19:05:10 ot_train.py:894 step:6K smpl:6K ep:8 epch:0.08 loss:0.056 grdn:3.967 lr:4.1e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.056
+INFO 2026-11-30 19:05:18 ot_train.py:894 step:6K smpl:6K ep:8 epch:0.08 loss:0.049 grdn:4.223 lr:4.0e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.049
+INFO 2026-11-30 19:05:26 ot_train.py:894 step:6K smpl:6K ep:8 epch:0.08 loss:0.045 grdn:3.581 lr:3.8e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.045
+INFO 2026-11-30 19:05:34 ot_train.py:894 step:6K smpl:6K ep:8 epch:0.08 loss:0.053 grdn:4.517 lr:3.7e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.67 joints_loss:0.053
+INFO 2026-11-30 19:07:46 ot_train.py:928 step 6000: eval_loss=0.0618
+INFO 2026-11-30 19:07:46 ot_train.py:936 Checkpoint policy after step 6000
+INFO 2026-11-30 19:07:52 n/_torch.py:299 Model weights successfully saved to /work/pi_pstegagno_uri_edu/so101_xvla/outputs/full/checkpoints/006000/pretrained_model!
+INFO 2026-11-30 19:08:11 ot_train.py:894 step:6K smpl:6K ep:9 epch:0.09 loss:0.057 grdn:4.603 lr:3.5e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.057
+INFO 2026-11-30 19:08:19 ot_train.py:894 step:6K smpl:6K ep:9 epch:0.09 loss:0.042 grdn:3.812 lr:3.4e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.042
+INFO 2026-11-30 19:08:27 ot_train.py:894 step:6K smpl:6K ep:9 epch:0.09 loss:0.036 grdn:3.321 lr:3.3e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.67 joints_loss:0.036
+INFO 2026-11-30 19:08:35 ot_train.py:894 step:6K smpl:6K ep:9 epch:0.09 loss:0.036 grdn:3.318 lr:3.1e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.036
+INFO 2026-11-30 19:08:43 ot_train.py:894 step:6K smpl:6K ep:9 epch:0.09 loss:0.051 grdn:4.210 lr:3.0e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.051
+INFO 2026-11-30 19:10:55 ot_train.py:928 step 6500: eval_loss=0.0607
+INFO 2026-11-30 19:11:03 ot_train.py:894 step:7K smpl:7K ep:9 epch:0.09 loss:0.041 grdn:3.915 lr:2.8e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.041
+INFO 2026-11-30 19:11:11 ot_train.py:894 step:7K smpl:7K ep:9 epch:0.09 loss:0.040 grdn:3.515 lr:2.7e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.040
+INFO 2026-11-30 19:11:19 ot_train.py:894 step:7K smpl:7K ep:9 epch:0.10 loss:0.042 grdn:3.782 lr:2.6e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.042
+INFO 2026-11-30 19:11:27 ot_train.py:894 step:7K smpl:7K ep:10 epch:0.10 loss:0.044 grdn:4.043 lr:2.4e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.044
+INFO 2026-11-30 19:11:34 ot_train.py:894 step:7K smpl:7K ep:10 epch:0.10 loss:0.037 grdn:3.452 lr:2.3e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.037
+INFO 2026-11-30 19:13:47 ot_train.py:928 step 7000: eval_loss=0.0570
+INFO 2026-11-30 19:13:55 ot_train.py:894 step:7K smpl:7K ep:10 epch:0.10 loss:0.040 grdn:4.087 lr:2.2e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.67 joints_loss:0.040
+INFO 2026-11-30 19:14:02 ot_train.py:894 step:7K smpl:7K ep:10 epch:0.10 loss:0.033 grdn:3.054 lr:2.1e-06 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.033
+INFO 2026-11-30 19:14:10 ot_train.py:894 step:7K smpl:7K ep:10 epch:0.10 loss:0.032 grdn:3.023 lr:2.0e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.032
+INFO 2026-11-30 19:14:19 ot_train.py:894 step:7K smpl:7K ep:10 epch:0.10 loss:0.039 grdn:3.841 lr:1.8e-06 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.081 smp/s:12 mem_gb:7.67 joints_loss:0.039
+INFO 2026-11-30 19:14:26 ot_train.py:894 step:8K smpl:8K ep:10 epch:0.11 loss:0.038 grdn:3.360 lr:1.7e-06 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.038
+INFO 2026-11-30 19:16:39 ot_train.py:928 step 7500: eval_loss=0.0550
+INFO 2026-11-30 19:16:47 ot_train.py:894 step:8K smpl:8K ep:11 epch:0.11 loss:0.043 grdn:4.032 lr:1.6e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.043
+INFO 2026-11-30 19:16:55 ot_train.py:894 step:8K smpl:8K ep:11 epch:0.11 loss:0.043 grdn:3.206 lr:1.5e-06 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.043
+INFO 2026-11-30 19:17:03 ot_train.py:894 step:8K smpl:8K ep:11 epch:0.11 loss:0.052 grdn:4.412 lr:1.4e-06 data_s:0.000 prep_s:0.001 updt_s:0.081 step_s:0.083 smp/s:12 mem_gb:7.67 joints_loss:0.052
+INFO 2026-11-30 19:17:11 ot_train.py:894 step:8K smpl:8K ep:11 epch:0.11 loss:0.043 grdn:3.670 lr:1.3e-06 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.043
+INFO 2026-11-30 19:17:19 ot_train.py:894 step:8K smpl:8K ep:11 epch:0.11 loss:0.036 grdn:3.579 lr:1.2e-06 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.077 smp/s:13 mem_gb:7.67 joints_loss:0.036
+INFO 2026-11-30 19:19:31 ot_train.py:928 step 8000: eval_loss=0.0544
+INFO 2026-11-30 19:19:31 ot_train.py:936 Checkpoint policy after step 8000
+INFO 2026-11-30 19:19:38 n/_torch.py:299 Model weights successfully saved to /work/pi_pstegagno_uri_edu/so101_xvla/outputs/full/checkpoints/008000/pretrained_model!
+INFO 2026-11-30 19:20:01 ot_train.py:894 step:8K smpl:8K ep:11 epch:0.11 loss:0.036 grdn:3.478 lr:1.1e-06 data_s:0.000 prep_s:0.001 updt_s:0.080 step_s:0.082 smp/s:12 mem_gb:7.67 joints_loss:0.036
+INFO 2026-11-30 19:20:09 ot_train.py:894 step:8K smpl:8K ep:11 epch:0.12 loss:0.061 grdn:4.980 lr:1.1e-06 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.061
+INFO 2026-11-30 19:20:17 ot_train.py:894 step:8K smpl:8K ep:12 epch:0.12 loss:0.034 grdn:3.229 lr:9.7e-07 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.034
+INFO 2026-11-30 19:20:25 ot_train.py:894 step:8K smpl:8K ep:12 epch:0.12 loss:0.035 grdn:3.402 lr:8.9e-07 data_s:0.000 prep_s:0.001 updt_s:0.079 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.035
+INFO 2026-11-30 19:20:33 ot_train.py:894 step:8K smpl:8K ep:12 epch:0.12 loss:0.054 grdn:4.355 lr:8.2e-07 data_s:0.000 prep_s:0.001 updt_s:0.080 step_s:0.082 smp/s:12 mem_gb:7.67 joints_loss:0.054
+INFO 2026-11-30 19:22:45 ot_train.py:928 step 8500: eval_loss=0.0540
+INFO 2026-11-30 19:22:53 ot_train.py:894 step:9K smpl:9K ep:12 epch:0.12 loss:0.033 grdn:3.014 lr:7.5e-07 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.033
+INFO 2026-11-30 19:23:01 ot_train.py:894 step:9K smpl:9K ep:12 epch:0.12 loss:0.034 grdn:2.999 lr:6.8e-07 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.034
+INFO 2026-11-30 19:23:09 ot_train.py:894 step:9K smpl:9K ep:12 epch:0.12 loss:0.046 grdn:4.146 lr:6.2e-07 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.046
+INFO 2026-11-30 19:23:17 ot_train.py:894 step:9K smpl:9K ep:12 epch:0.13 loss:0.043 grdn:3.797 lr:5.6e-07 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.043
+INFO 2026-11-30 19:23:25 ot_train.py:894 step:9K smpl:9K ep:13 epch:0.13 loss:0.034 grdn:3.363 lr:5.1e-07 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:13 mem_gb:7.67 joints_loss:0.034
+INFO 2026-11-30 19:25:37 ot_train.py:928 step 9000: eval_loss=0.0530
+INFO 2026-11-30 19:25:45 ot_train.py:894 step:9K smpl:9K ep:13 epch:0.13 loss:0.039 grdn:3.603 lr:4.7e-07 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.039
+INFO 2026-11-30 19:25:53 ot_train.py:894 step:9K smpl:9K ep:13 epch:0.13 loss:0.044 grdn:3.953 lr:4.2e-07 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.080 smp/s:12 mem_gb:7.67 joints_loss:0.044
+INFO 2026-11-30 19:26:01 ot_train.py:894 step:9K smpl:9K ep:13 epch:0.13 loss:0.036 grdn:3.411 lr:3.8e-07 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.036
+INFO 2026-11-30 19:26:09 ot_train.py:894 step:9K smpl:9K ep:13 epch:0.13 loss:0.043 grdn:4.279 lr:3.5e-07 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.043
+INFO 2026-11-30 19:26:17 ot_train.py:894 step:10K smpl:10K ep:13 epch:0.13 loss:0.045 grdn:3.465 lr:3.2e-07 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.045
+INFO 2026-11-30 19:28:29 ot_train.py:928 step 9500: eval_loss=0.0525
+INFO 2026-11-30 19:28:37 ot_train.py:894 step:10K smpl:10K ep:13 epch:0.14 loss:0.039 grdn:3.447 lr:3.0e-07 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.039
+INFO 2026-11-30 19:28:45 ot_train.py:894 step:10K smpl:10K ep:14 epch:0.14 loss:0.032 grdn:3.245 lr:2.8e-07 data_s:0.000 prep_s:0.001 updt_s:0.081 step_s:0.083 smp/s:12 mem_gb:7.67 joints_loss:0.032
+INFO 2026-11-30 19:28:53 ot_train.py:894 step:10K smpl:10K ep:14 epch:0.14 loss:0.032 grdn:3.050 lr:2.7e-07 data_s:0.000 prep_s:0.001 updt_s:0.077 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.032
+INFO 2026-11-30 19:29:01 ot_train.py:894 step:10K smpl:10K ep:14 epch:0.14 loss:0.036 grdn:3.492 lr:2.6e-07 data_s:0.000 prep_s:0.001 updt_s:0.078 step_s:0.079 smp/s:13 mem_gb:7.67 joints_loss:0.036
+INFO 2026-11-30 19:29:09 ot_train.py:894 step:10K smpl:10K ep:14 epch:0.14 loss:0.048 grdn:4.192 lr:2.5e-07 data_s:0.000 prep_s:0.001 updt_s:0.076 step_s:0.078 smp/s:13 mem_gb:7.67 joints_loss:0.048
+INFO 2026-11-30 19:31:21 ot_train.py:928 step 10000: eval_loss=0.0523
+INFO 2026-11-30 19:31:21 ot_train.py:936 Checkpoint policy after step 10000
+INFO 2026-11-30 19:31:30 n/_torch.py:299 Model weights successfully saved to /work/pi_pstegagno_uri_edu/so101_xvla/outputs/full/checkpoints/010000/pretrained_model!
+INFO 2026-11-30 19:31:48 t_train.py:1026 End of training
