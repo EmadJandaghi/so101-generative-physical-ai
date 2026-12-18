@@ -108,6 +108,12 @@ This project was informed by **The Construct's PhysicalAI Robot Arm course**, us
 
 This is an independent project and not an official release by those organizations. More detail and code-redistribution cautions are in [attribution](docs/attribution.md).
 
+## Physical Robot Demonstrations
+
+| Demonstration 1 | Demonstration 2 |
+|:---:|:---:|
+| ![Demo 1](media/SO101_GitHub_Demo.gif) | ![Demo 2](media/SO101_GitHub_Demo_2.gif) |
+
 ## Roadmap
 
 - [x] Collect 111 manual demonstrations
@@ -125,3 +131,5 @@ This is an independent project and not an official release by those organization
 **License:** A repository-wide license for original contributions has not yet been selected. Existing third-party Apache-2.0 notices are preserved. [Review the license decision](LICENSE-DECISION.md) before publishing.
 
 **Safe publication:** The recovered ZMQ server does not provide authentication or encryption. Do not expose it openly to the internet; use a secured network or tunnel. [Deployment notes](deployment/pi05_zmq_adapter/README.md).
+
+
