@@ -110,9 +110,9 @@ This is an independent project and not an official release by those organization
 
 ## Physical Robot Demonstrations
 
-| Demonstration 1 | Demonstration 2 |
+| Data Collection via Teleoperation | Model Inference under Two Lighting Conditions |
 |:---:|:---:|
-| ![Demo 1](media/SO101_GitHub_Demo.gif) | ![Demo 2](media/SO101_GitHub_Demo_2.gif) |
+| ![Data Collection](media/SO101_GitHub_Demo_2.gif) | ![Model Inference](media/SO101_GitHub_Demo.gif) |
 
 ## Roadmap
 
